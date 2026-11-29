@@ -1,13 +1,15 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-11-05
+updated: 2026-11-29
 sources:
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
+  - "[[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]]"
 raw:
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
+  - raw/papers/2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents.md
 related:
   - "[[AI Software Factory]]"
   - "[[Three-Layer Architecture]]"
@@ -120,6 +122,34 @@ does.
 | Optimizer LLM calls per iteration | 1 + ReAct turns (about 10–20), independent of training-set size |
 | Wiki growth per run | 6–9 patterns created, 7–18 edits, pages of 18–48 lines |
 
+## Keeping the variants that lost
+
+The Darwin Gödel Machine ([[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents|DGM]]) evolves a whole coding agent (its
+tools and workflow, as code) where WikiSkill evolves skill files, and it
+gates differently. Every new agent that still compiles and can still edit
+code goes into an archive, whatever it scored. The next agent to modify is
+drawn from the whole archive, weighted toward high scorers with few
+children, and every agent keeps some chance of being picked.
+
+> [!claim] Keeping every working variant as a possible starting point beat always building on the latest or the best, in one paper's ablations
+> confidence: medium · status: supported
+> evidence: on SWE-bench the DGM reached 50.0% with the full archive,
+> against 23.0% when it always modified its latest version and 39.7% when
+> it always branched from the best-scoring one; on Polyglot the same three
+> scored 38.0%, 14.0% and 30.0%. The lineage of the final best agent
+> "includes two performance dips": at iterations 4 and 56 the score fell
+> below the parent's, and the path still led to the top agent —
+> [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], sections 4.4 and A.3. Scores are on benchmark subsets of 50 to
+> 200 tasks over 80 iterations. The only repeat runs reported (A.4) are
+> three of the full DGM on Polyglot, mean 40.7% with a standard deviation
+> of 2.3%; no spread is given for the comparisons.
+
+This is one answer to the strict-gating limitation below: WikiSkill
+discards any proposal that does not beat the best score, and the DGM keeps
+it as a stepping stone. A SWE-bench run "takes about 2 weeks and incurs
+significant API costs". What happened when the agent could edit what its
+checker read is in [[Self-Improving AI Loop]].
+
 ## Without a validation set
 
 Warp's Skill Doctor is a practitioner version
@@ -161,7 +191,8 @@ score decides.
 Three limitations the authors list matter here. No pruning: the wiki only
 grows, and they flag that as future work (this KB's Lint is the manual
 version). Strict gating: a proposal must *improve* validation, so neutral
-groundwork that pays off later is thrown away. Skills are injected, not
+groundwork that pays off later is thrown away (the archive above is the
+alternative). Skills are injected, not
 retrieved, so nothing is known about triggering once the skill set grows.
 
 The open question the paper raises for this KB's own structure, whether

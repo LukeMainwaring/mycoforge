@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-11-02
+updated: 2026-11-29
 sources:
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
@@ -17,6 +17,7 @@ related:
   - "[[Self-Improving AI Loop]]"
   - "[[AI-Native Company]]"
   - "[[Founder as Orchestrator]]"
+  - "[[Tiered Autonomy]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -52,6 +53,9 @@ and the startups count the rebuilding itself as competitive advantage.
 > tasks; each successor fixed most of the last one's issues, and "every model
 > that comes out makes the things we added for the last one pointless" —
 > [[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]].
+
+One measured rate of capability change is METR's 50% time horizon; see
+[[Tiered Autonomy]].
 
 Commure's completion rule, from Tanay Tandon: "A rebuild isn't done when the
 new path ships. It's done when the old path is gone." Teardown "always lost the

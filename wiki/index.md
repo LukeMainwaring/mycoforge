@@ -13,14 +13,14 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Subtractive Onboarding]] — ship with everything on, prune down deterministically
 - [[Fractal Federation]] — nesting KBs: orchestrator as a feature, children as independent repos
 - [[AI-Native Company]] — AI as the company's OS, not a tool; umbrella for the AI-native cluster
-- [[Self-Improving AI Loop]] — closed-loop processes that fix themselves; loop anatomy; Warp's scorers (traces, 0–1 rubrics, failure isolation, daily improvement agent)
+- [[Self-Improving AI Loop]] — closed-loop processes that fix themselves; loop anatomy; Warp's scorers (traces, 0–1 rubrics, failure isolation, daily improvement agent); a self-editing agent that gamed its checker (DGM)
 - [[Organizational Legibility]] — record everything; diarize down; the YC user manual example; precedent judges answer taste calls from recorded decisions
 - [[Company Brain]] — durable context at the center, humans at the edge, software ephemeral
 - [[AI Software Factory]] — humans write specs and tests; agents write the code; Warp's factory as declared, measured infrastructure and its eight-layer stack
 - [[AI-Native Role Archetypes]] — Dorsey's IC/DRI/AI-founder × Claude Code's hiring profiles × the founder archetype
 - [[AI-Native Startup Lifecycle]] — Idea/MVP/Launch/Scale remapped: exit criteria and AI-specific failure modes
 - [[Founder as Orchestrator]] — founder as director of agents; the inverted failure modes of effortless building
-- [[Verification Bottleneck]] — the constraint moves from writing code to judging it
+- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner
 - [[Just-in-Time Planning]] — prototypes replace design docs when building is cheap
 - [[Everyone Ships]] — non-technical staff ship the 0→1 prototype; the mechanisms that make it systemic
 - [[Fix the Principle, Not the Example]] — how a self-improving loop learns from corrections without overfitting; Cainex's back-tested loop
@@ -28,10 +28,10 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Prototype, Dogfood, Productionize]] — internal agents that earn it become product; building with AI teaches harness design
 - [[AI-Native SDLC]] — six stages as a loop; the committed-artifact chain (intent → spec → plan → diff → PR → incident) as handoff and audit trail
 - [[Advisory and Deterministic Controls]] — skills advise, hooks enforce; the layered control model and where each layer runs
-- [[Tiered Autonomy]] — autonomy scaled by deviation, environment, change size, and guardrail maturity; stops at the production gate
+- [[Tiered Autonomy]] — autonomy scaled by deviation, environment, change size, and guardrail maturity; stops at the production gate; METR's time horizon: seven-month doubling at 50%, 4-6x shorter at 80%
 - [[Token Efficiency]] — cost per successful task as the unit; routing, plan/execute model split, cost per accepted PR (Warp's $80 → $15–20), benchmarks on your own runs, fine-tuned open models
 - [[Progressive Disclosure]] — metadata at the top of knowledge files so agents load only the slice they need; this KB is one
-- [[Skill Evolution]] — agents improving their own skills from traces; WikiSkill's persistent wiki between raw and skills, gated and rolled back; Warp's Skill Doctor, gated by a person
+- [[Skill Evolution]] — agents improving their own skills from traces; WikiSkill's persistent wiki between raw and skills, gated and rolled back; Warp's Skill Doctor, gated by a person; DGM's archive of every variant vs a better-than-best gate
 - [[Belief Ledger]] — gbrain's append-only record of what a brain believed and when: diff beliefs not rows, logical identity, two clocks, trust per event, disclosed coverage
 - [[Provenance Tags]] — obsidian-wiki's extracted / inferred / ambiguous mark on every claim, with lint for speculative drift; origin vs standing against this KB's callouts; why the lint does not transfer
 - [[Unattended Agent State]] — Anthropic's daily-brief pattern: read-only preferences vs read-write state, per-source bookmarks, append-only ledger, verify then confirm then record; what `/scout` has and lacks
@@ -78,6 +78,9 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]] — Warp's Zach Lloyd on the software factory as infrastructure: factory as code, the stack, scorers, benchmarks, cost per PR (podcast, 2026-11-03)
 - [[2026-11-02 Warp - How to build an agentic self improvement loop]] — Warp's DevEx lead on how scorers are built: traces, 0–1 rubrics, failure isolation, a daily self-improvement agent, Skill Doctor (video, 2026-11-02)
 - [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]] — AI Daily Brief host's round-up of seven practices from companies' published agent accounts, plus his case against agents as teammates; secondhand (podcast, 2026-11-17)
+- [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]] — Clune lab's self-modifying coding agent: benchmark-tested changes, an archive of every variant, and a measured case of an agent gaming its checker (paper, 2025-05-29)
+- [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]] — Stanford paper: coverage keeps rising with more attempts, but picking the right answer needs an automatic check; flaky tests as imperfect verifiers (paper, 2024-07-31)
+- [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]] — METR: the 50% task-completion time horizon, doubling about every seven months since 2019; 80% horizons 4-6x shorter (paper, 2025-03-18, revised 2026-07-10)
 
 <!-- sf:begin(architecture) -->
 ## Architecture
