@@ -93,30 +93,45 @@ keeps a gate only at irreversibility ([[Stigmergic Coordination]]).
 
 ## How long a task to hand over
 
-None of the axes above says how big a task an agent can be left alone
-with. METR's time horizon ([[2025-03-18 Measuring AI Ability to Complete Long Software Tasks|Kwa et al.]]) is a measure of that: the
-length of task, in skilled-human time, that a model completes at a given
-success rate. The headline figure, which doubles about every seven months
-([[Build for Rebuilding]]), is set at 50%.
+The change-size axis routes by scope; none of the axes says how long a
+task an agent can be left alone with. METR's time horizon
+([[2025-03-18 Measuring AI Ability to Complete Long Software Tasks|Kwa et al.]]) is a measure of that: the length of task, in
+skilled-human time, that a model completes at a given success rate. METR
+ran frontier models from 2019 to early 2025 on about 170 software and
+research tasks, most of them timed on skilled people.
 
-> [!claim] The task length a model handles reliably is several times shorter than its headline horizon
+> [!claim] The length of task a frontier model can finish half the time doubled about every seven months from 2019 to early 2025
 > confidence: medium · status: supported
-> evidence: at an 80% success rate the doubling time is about the same
-> (204 days against 207), but "models' 80% time horizons are 4-6x shorter,
-> suggesting that even models that sometimes succeed on difficult and
-> diverse tasks cannot reliably perform tasks of moderate length". Agents
-> "still seem to struggle" in "environments without clear feedback loops,
-> or where the agent needs to proactively seek out relevant information",
-> and "perform worse on tasks that have higher messiness scores" at the
-> same length — [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]], sections 3.2.1, 3.3 and 4. The authors say the
-> dataset is too small to measure horizons at very high success rates such
-> as 95%.
+> evidence: "time horizon has doubled every 207 days with a 95% bootstrapped
+> confidence interval 166-240 days"; "GPT-2 has a 50% time horizon of only
+> 2 seconds, while o3 has a 110-minute time horizon". The authors are "more
+> confident in the slope of the time horizon trend than in the time horizon
+> of any particular model" — [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]], section 3.2 (revision of 2026-07-10).
+> One lab's task suite, software and research tasks only; 148 of 169 tasks
+> have human baselines and the rest researcher estimates (section 2.2),
+> with humans timed "without task-specific context" (section 1). The
+> authors "do not rule out the possibility that trends are meaningfully
+> slower" on the work of real software engineering jobs.
+
+> [!claim] At an 80% success rate the task length is 4-6x shorter than the headline 50% horizon
+> confidence: medium · status: supported
+> evidence: at 80% the doubling time is about the same (204 days against
+> 207), but "models' 80% time horizons are 4-6x shorter, suggesting that
+> even models that sometimes succeed on difficult and diverse tasks cannot
+> reliably perform tasks of moderate length". From reading 63 failed runs
+> of two models (GPT-4 1106 and o1), agents "still seem to struggle" in
+> "environments without clear feedback loops, or where the agent needs to
+> proactively seek out relevant information". Models "perform worse on
+> tasks that have higher messiness scores" at the same length, though the
+> trend over time is similar there, with "no evidence of plateaus" —
+> [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]], sections 3.2.1, 3.3 and 4. The authors say the dataset is too
+> small to measure horizons at very high success rates such as 95%.
 
 The horizon is also measured against people working without context. On
 METR's own pull requests, contractors took 5 to 18 times longer than the
 repo's maintainers, and agent performance was "consistent with contractor
-time-to-complete". The written invariants in
-[[Verification Bottleneck]] are the practitioner response to the same gap.
+time-to-complete". Compare the written invariants in
+[[Verification Bottleneck]].
 
 ## The human sandwich
 

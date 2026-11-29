@@ -158,46 +158,42 @@ merge the winner).
 ## What more attempts buy
 
 Large Language Monkeys ([[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling|Brown et al. 2024]]) is the first source here
-to measure the bottleneck instead of reporting it. The method is the
+to put numbers on a gap between generating answers and selecting one. The method is the
 simplest one available: ask a model the same problem many times, then pick
 an answer. The paper splits the result in two. **Coverage** is the share of
 problems with a correct answer anywhere in the pile; **precision** is how
 often the correct one gets picked.
 
-> [!claim] More attempts only pay off where the right answer can be picked automatically
+> [!claim] Past about 100 attempts, more only pay off where a check can pick the winner
 > confidence: medium · status: supported
-> evidence: with unit tests picking the winner, DeepSeek-Coder-V2-Instruct
-> went "from 15.9% with one sample to 56% with 250 samples" on SWE-bench
-> Lite. On MATH word problems, which have no automatic check, coverage rose
-> "from 82.9% with 100 samples to 98.44% with 10,000 samples" while
-> majority voting and reward models moved "only from 40.50% to 41.41%";
-> all three selection methods "plateau around 100 samples" —
-> [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], sections 1 and 4.1. Five tasks, mid-2024 open models, each
-> attempt independent with the same prompt; the shape of the result is the
-> durable part, not the scores.
+> evidence: on SWE-bench Lite, DeepSeek-Coder-V2-Instruct went "from 15.9%
+> with one sample to 56% with 250 samples". On MATH word problems, which
+> have no automatic check, coverage rose "from 82.9% with 100 samples to
+> 98.44% with 10,000 samples" while majority voting and reward models moved
+> "only from 40.50% to 41.41%"; all three selection methods "plateau
+> around 100 samples" — [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], sections 1 and 4.1. The 56% is coverage,
+> scored with the benchmark's own tests, which a team fixing a real issue
+> would not hold. Five tasks, mid-2024 open models, three simple selection
+> methods on two math datasets, each attempt independent with the same
+> prompt; the shape of the result is the durable part, not the scores.
 
 Generation was not the limit in the unchecked case: the authors graded 105
-reasoning chains behind correct answers by hand and found over 90% of them
-sound, so the signal to pick on was there and the pickers missed it. That
-is the page's opening claim with a number on it, and it is why loops need
-the objective metric [[Self-Improving AI Loop]] asks for.
+reasoning chains behind correct GSM8K answers by hand and found over 90%
+of them sound. This is the same shape as the page's opening claim, in a
+benchmark setting.
 
-> [!claim] Test suites are imperfect checkers, and repeated attempts expose it
+> [!claim] Test suites are imperfect checkers: 11.3% flaky on SWE-bench Lite, and 35 of 122 CodeContests problems reject a reference solution
 > confidence: medium · status: supported
 > evidence: "11.3% of problems have flaky test suites" on SWE-bench Lite,
-> giving inconsistent results on the same candidate and sometimes failing
-> the dataset's own reference fix; some generated fixes "pass the tests on
-> some 'lucky' runs and not others". Of the 122 CodeContests problems with
-> Python solutions, 35 have official correct solutions that fail the
-> tests, so success there "contains an element of 'rolling the dice'" —
-> [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], section 4.2. Two benchmarks; the paper reports that removing the
-> flaky SWE-bench problems leaves its results similar.
-
-A loop that retries until the tests pass is repeated sampling with the test
-suite as the picker, so a flaky suite will sooner or later pass a wrong
-answer. The deterministic gates above are only as good as the tests behind
-them, which is the case for flaky-test agents as a first loop
-([[Self-Improving AI Loop]]).
+> giving inconsistent results on the same candidate; in 30 of those 34
+> problems the dataset's own reference fix was flaky too, and some
+> generated fixes "pass the tests on some 'lucky' runs and not others". Of
+> the 122 CodeContests problems with Python solutions, 35 have official
+> correct solutions that fail the tests, so success there "contains an
+> element of 'rolling the dice'" — [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], section 4.2 and Appendix B.2.
+> Two benchmarks, and mostly correct answers being failed, not wrong ones
+> passed; the paper reports that removing the flaky SWE-bench problems
+> leaves its results similar.
 
 ## Verification after merge
 

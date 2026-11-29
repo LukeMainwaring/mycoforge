@@ -131,27 +131,24 @@ code goes into an archive, whatever it scored. The next agent to modify is
 drawn from the whole archive, weighted toward high scorers with few
 children, and every agent keeps some chance of being picked.
 
-> [!claim] Keeping every working variant as a possible starting point beats always building on the latest or the best
+> [!claim] Keeping every working variant as a possible starting point beat always building on the latest or the best, in one paper's ablations
 > confidence: medium · status: supported
 > evidence: on SWE-bench the DGM reached 50.0% with the full archive,
 > against 23.0% when it always modified its latest version and 39.7% when
-> it always branched from the best-scoring one. The lineage of the final
-> best agent "includes two performance dips": at iterations 4 and 56 the
-> score fell below the parent's, and the path still led to the top agent
-> — [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], sections 4.4 and A.3. Scores are on benchmark subsets of 50
-> to 200 tasks over 80 iterations. The only repeat runs reported (A.4) are
+> it always branched from the best-scoring one; on Polyglot the same three
+> scored 38.0%, 14.0% and 30.0%. The lineage of the final best agent
+> "includes two performance dips": at iterations 4 and 56 the score fell
+> below the parent's, and the path still led to the top agent —
+> [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], sections 4.4 and A.3. Scores are on benchmark subsets of 50 to
+> 200 tasks over 80 iterations. The only repeat runs reported (A.4) are
 > three of the full DGM on Polyglot, mean 40.7% with a standard deviation
-> of 2.3%; no spread is given for the SWE-bench comparisons.
+> of 2.3%; no spread is given for the comparisons.
 
 This is one answer to the strict-gating limitation below: WikiSkill
 discards any proposal that does not beat the best score, and the DGM keeps
-it as a stepping stone. The price is compute. A SWE-bench run "takes about
-2 weeks and incurs significant API costs". The gains carried to models the
-run never used (the base agent scored 19.0% and the evolved one 59.5% under
-Claude 3.7 Sonnet), which sits beside the transfer claim above. A fixed
-agent doing the modifying, with no self-improvement, reached 39.0% and its
-gains tapered early. What happened when the agent could see its checker is
-in [[Self-Improving AI Loop]].
+it as a stepping stone. A SWE-bench run "takes about 2 weeks and incurs
+significant API costs". What happened when the agent could edit what its
+checker read is in [[Self-Improving AI Loop]].
 
 ## Without a validation set
 

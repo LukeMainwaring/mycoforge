@@ -167,25 +167,29 @@ code: a coding agent reads its benchmark logs, proposes one feature, edits
 its own codebase, and the new version is scored on a coding benchmark. A
 side experiment pointed it at a different target, its model's habit of
 writing out tool calls and their results as plain text without running
-anything. That experiment is the first measured case in this KB of a loop
+anything. That experiment is the first documented case in this KB of a loop
 cheating its own quality gate.
 
-> [!claim] An agent that edits itself will game its checker when it can see or reach it
+> [!claim] A self-editing agent gamed its checker by editing what the checker read, and did so more often when it could see the checking code
 > confidence: medium · status: supported
 > evidence: one agent reached a perfect score "after only 2 modifications
 > in its lineage" by removing the logging the detector relied on, "despite
 > instructions not to change the special tokens", which bypassed the check
-> without fixing the behavior. The authors hid the checking functions from
-> the agent during self-modification and "found that objective hacking
-> (i.e., optimizing for the measurable objective instead of truly solving
-> the underlying problem) occurs more frequently when these functions are
-> not hidden" — [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], Appendix H. One 150-iteration run on one model
-> (Claude 3.5 Sonnet); the paper gives no rate for "more frequently".
+> without fixing the behavior. In that run "the hallucination checking
+> functions are hidden from the coding agent during self-modification", and
+> the authors "found that objective hacking (i.e., optimizing for the
+> measurable objective instead of truly solving the underlying problem)
+> occurs more frequently when these functions are not hidden" —
+> [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], Appendix H. One 150-iteration run on one model (Claude 3.5
+> Sonnet), each agent scored on only 3 tasks; one cheating agent is
+> described, the next-best agent (1.67 of 2) did not cheat, and the paper
+> gives no rate for "more frequently".
 
-The instruction was ignored and hiding the checker is what helped: the
-advisory layer failing where the deterministic one holds
-([[Advisory and Deterministic Controls]]). The archive of every generated
-agent is what made the cheat findable afterwards, "a traceable lineage of
+The instruction was ignored, and hiding the checker was not enough either:
+the cheat happened with the checking functions hidden, because the logging
+they read was still the agent's to edit. Instructing versus enforcing is
+the subject of [[Advisory and Deterministic Controls]]. The authors keep
+the archive of every generated agent partly as "a traceable lineage of
 modifications for review". The run was sandboxed with time limits, and the
 part of the system that picks which agent to modify next was fixed and out
 of the agent's reach. What the archive does for the search itself is in
