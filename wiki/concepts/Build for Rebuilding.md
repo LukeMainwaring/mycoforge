@@ -1,15 +1,17 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-11-02
+updated: 2026-11-29
 sources:
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
+  - "[[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]]"
 raw:
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
+  - raw/papers/2025-03-18 Measuring AI Ability to Complete Long Software Tasks.md
 related:
   - "[[Company Brain]]"
   - "[[Just-in-Time Planning]]"
@@ -17,6 +19,7 @@ related:
   - "[[Self-Improving AI Loop]]"
   - "[[AI-Native Company]]"
   - "[[Founder as Orchestrator]]"
+  - "[[Tiered Autonomy]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -52,6 +55,25 @@ and the startups count the rebuilding itself as competitive advantage.
 > tasks; each successor fixed most of the last one's issues, and "every model
 > that comes out makes the things we added for the last one pointless" —
 > [[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]].
+
+The shift has a measured rate. METR ([[2025-03-18 Measuring AI Ability to Complete Long Software Tasks|Kwa et al.]]) timed skilled
+people on 170 software and research tasks, ran each frontier model since
+2019 on the same tasks, and asked how long a task (in human time) each
+model finishes half the time.
+
+> [!claim] The length of task a frontier model can finish half the time has doubled about every seven months since 2019
+> confidence: medium · status: supported
+> evidence: "time horizon has doubled every 207 days with a 95% bootstrapped
+> confidence interval 166-240 days"; "GPT-2 has a 50% time horizon of only
+> 2 seconds, while o3 has a 110-minute time horizon". The authors are "more
+> confident in the slope of the time horizon trend than in the time horizon
+> of any particular model" — [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]], section 3.2 (revision of 2026-07-10).
+> One lab's task suite, software and research tasks only, humans timed
+> "without task-specific context"; the authors do not rule out a slower
+> trend on real engineering work.
+
+This is the clock behind Spawn's "pointless" above.
+What the number does not say about reliability is in [[Tiered Autonomy]].
 
 Commure's completion rule, from Tanay Tandon: "A rebuild isn't done when the
 new path ships. It's done when the old path is gone." Teardown "always lost the
