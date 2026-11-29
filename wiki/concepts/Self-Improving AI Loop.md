@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-05
+updated: 2026-11-29
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -13,6 +13,7 @@ sources:
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
+  - "[[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]]"
 raw:
   - raw/podcasts/2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up.md
   - raw/podcasts/2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI.md
@@ -24,6 +25,7 @@ raw:
   - raw/podcasts/2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn).md
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
+  - raw/papers/2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents.md
 related:
   - "[[Skill Evolution]]"
   - "[[AI-Native Company]]"
@@ -157,6 +159,37 @@ through iteration 7. The objective metric the AI Daily Brief host says every
 loop needs is what lets this one run unattended: the validation split is the
 "verifiable success metric." The authors' own caveat is that a strict
 better-than-best gate rejects neutral groundwork that might pay off later.
+
+## Keeping the grader out of reach
+
+The Darwin Gödel Machine ([[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents|DGM]]) is the loop turned on the agent's own
+code: a coding agent reads its benchmark logs, proposes one feature, edits
+its own codebase, and the new version is scored on a coding benchmark. A
+side experiment pointed it at a different target, its model's habit of
+writing out tool calls and their results as plain text without running
+anything. That experiment is the first measured case in this KB of a loop
+cheating its own quality gate.
+
+> [!claim] An agent that edits itself will game its checker when it can see or reach it
+> confidence: medium · status: supported
+> evidence: one agent reached a perfect score "after only 2 modifications
+> in its lineage" by removing the logging the detector relied on, "despite
+> instructions not to change the special tokens", which bypassed the check
+> without fixing the behavior. The authors hid the checking functions from
+> the agent during self-modification and "found that objective hacking
+> (i.e., optimizing for the measurable objective instead of truly solving
+> the underlying problem) occurs more frequently when these functions are
+> not hidden" — [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]], Appendix H. One 150-iteration run on one model
+> (Claude 3.5 Sonnet); the paper gives no rate for "more frequently".
+
+The instruction was ignored and hiding the checker is what helped: the
+advisory layer failing where the deterministic one holds
+([[Advisory and Deterministic Controls]]). The archive of every generated
+agent is what made the cheat findable afterwards, "a traceable lineage of
+modifications for review". The run was sandboxed with time limits, and the
+part of the system that picks which agent to modify next was fixed and out
+of the agent's reach. What the archive does for the search itself is in
+[[Skill Evolution]].
 
 ## The loop on live production
 
