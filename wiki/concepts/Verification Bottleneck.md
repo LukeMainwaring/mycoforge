@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-17
+updated: 2026-11-29
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -11,6 +11,7 @@ sources:
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
+  - "[[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]]"
 raw:
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
   - raw/articles/2026-05-06 The Founders Playbook (Anthropic).pdf
@@ -20,6 +21,7 @@ raw:
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
+  - raw/papers/2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling.md
 related:
   - "[[AI Software Factory]]"
   - "[[AI-Native Role Archetypes]]"
@@ -152,6 +154,50 @@ merge the winner).
 > employees scrutiny dropped about 16%. This is as the host reported it; he
 > adds "it was one study. It happened very early on" — [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]].
 > The study itself has not been read. See [[Agent Fleets, Not Teammates]].
+
+## What more attempts buy
+
+Large Language Monkeys ([[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling|Brown et al. 2024]]) is the first source here
+to measure the bottleneck instead of reporting it. The method is the
+simplest one available: ask a model the same problem many times, then pick
+an answer. The paper splits the result in two. **Coverage** is the share of
+problems with a correct answer anywhere in the pile; **precision** is how
+often the correct one gets picked.
+
+> [!claim] More attempts only pay off where the right answer can be picked automatically
+> confidence: medium · status: supported
+> evidence: with unit tests picking the winner, DeepSeek-Coder-V2-Instruct
+> went "from 15.9% with one sample to 56% with 250 samples" on SWE-bench
+> Lite. On MATH word problems, which have no automatic check, coverage rose
+> "from 82.9% with 100 samples to 98.44% with 10,000 samples" while
+> majority voting and reward models moved "only from 40.50% to 41.41%";
+> all three selection methods "plateau around 100 samples" —
+> [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], sections 1 and 4.1. Five tasks, mid-2024 open models, each
+> attempt independent with the same prompt; the shape of the result is the
+> durable part, not the scores.
+
+Generation was not the limit in the unchecked case: the authors graded 105
+reasoning chains behind correct answers by hand and found over 90% of them
+sound, so the signal to pick on was there and the pickers missed it. That
+is the page's opening claim with a number on it, and it is why loops need
+the objective metric [[Self-Improving AI Loop]] asks for.
+
+> [!claim] Test suites are imperfect checkers, and repeated attempts expose it
+> confidence: medium · status: supported
+> evidence: "11.3% of problems have flaky test suites" on SWE-bench Lite,
+> giving inconsistent results on the same candidate and sometimes failing
+> the dataset's own reference fix; some generated fixes "pass the tests on
+> some 'lucky' runs and not others". Of the 122 CodeContests problems with
+> Python solutions, 35 have official correct solutions that fail the
+> tests, so success there "contains an element of 'rolling the dice'" —
+> [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]], section 4.2. Two benchmarks; the paper reports that removing the
+> flaky SWE-bench problems leaves its results similar.
+
+A loop that retries until the tests pass is repeated sampling with the test
+suite as the picker, so a flaky suite will sooner or later pass a wrong
+answer. The deterministic gates above are only as good as the tests behind
+them, which is the case for flaky-test agents as a first loop
+([[Self-Improving AI Loop]]).
 
 ## Verification after merge
 
