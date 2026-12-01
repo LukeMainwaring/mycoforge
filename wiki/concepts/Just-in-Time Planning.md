@@ -1,19 +1,21 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-09-06
+updated: 2026-12-01
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
+  - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
 raw:
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
   - raw/articles/2026-05-06 The Founders Playbook (Anthropic).pdf
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
+  - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
 related:
   - "[[AI-Native Company]]"
   - "[[Verification Bottleneck]]"
@@ -21,6 +23,7 @@ related:
   - "[[Build for Rebuilding]]"
   - "[[Everyone Ships]]"
   - "[[AI-Native SDLC]]"
+  - "[[Dex Horthy]]"
 confidence: medium
 tags: [ai-native, planning]
 ---
@@ -64,6 +67,12 @@ JIT, by analogy with JIT compilation: just the right amount, at the right time.
 > three months ([[Build for Rebuilding]]) — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
 > Plan the frame, discard the features: the reconciliation again, from a
 > consultant. Status unchanged.
+> sixth source: [[Dex Horthy]] is on the plan-first side ("we like to plan
+> before we build") and gives the amount a rule: "expected pain", how
+> likely a thing is to change later times how hard it will be to change —
+> [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]].
+> Auto captions; the worked numbers in the talk are illustrative, not
+> measured. Status unchanged.
 
 The two Anthropic sources pull in opposite directions, and the reconciliation
 is probably about *which* documents die: feature-level design docs give way to
@@ -73,6 +82,18 @@ necessary, because without them each agent session re-derives foundational
 decisions from scratch ("agentic technical debt",
 [[AI-Native Startup Lifecycle]]). Plan the frame up front; plan the features
 just in time.
+
+Horthy's expected-pain rule ([[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]])
+says where the frame ends. Planning is a bet against rework at review: a
+two-sentence prompt may need a few more prompts, a five-hour spec may still
+need a tenth of it changed, and Horthy reports having overdone it ("I feel
+like I could have just yoloed this"). The rule sorts decisions by what they
+cost to undo: "I don't argue with the model during planning about what
+color the button's going to be, but I do want to make sure we get like our
+database schemas right." It also covers code meant to be thrown away: a
+prototype, or a feature behind a flag to find out whether anyone wants it,
+is low expected pain, and agents given a feature-flag system can try
+variants and compare them.
 
 The startup guide's practice matches that reconciliation, and adds a
 tolerance rule for the durable half: Emergent's Mukund Jha says "instead of

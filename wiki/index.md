@@ -16,12 +16,12 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Self-Improving AI Loop]] — closed-loop processes that fix themselves; loop anatomy; Warp's scorers (traces, 0–1 rubrics, failure isolation, daily improvement agent); a self-editing agent that gamed its checker (DGM)
 - [[Organizational Legibility]] — record everything; diarize down; the YC user manual example; precedent judges answer taste calls from recorded decisions
 - [[Company Brain]] — durable context at the center, humans at the edge, software ephemeral
-- [[AI Software Factory]] — humans write specs and tests; agents write the code; Warp's factory as declared, measured infrastructure and its eight-layer stack
+- [[AI Software Factory]] — humans write specs and tests; agents write the code; Warp's factory as declared, measured infrastructure and its eight-layer stack; forward and back pressure; codebase erosion under unattended agents
 - [[AI-Native Role Archetypes]] — Dorsey's IC/DRI/AI-founder × Claude Code's hiring profiles × the founder archetype
 - [[AI-Native Startup Lifecycle]] — Idea/MVP/Launch/Scale remapped: exit criteria and AI-specific failure modes
 - [[Founder as Orchestrator]] — founder as director of agents; the inverted failure modes of effortless building
-- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner
-- [[Just-in-Time Planning]] — prototypes replace design docs when building is cheap
+- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner; producing got cheap, reviewing did not, and slop compounds
+- [[Just-in-Time Planning]] — prototypes replace design docs when building is cheap; plan in proportion to expected pain
 - [[Everyone Ships]] — non-technical staff ship the 0→1 prototype; the mechanisms that make it systemic
 - [[Fix the Principle, Not the Example]] — how a self-improving loop learns from corrections without overfitting; Cainex's back-tested loop
 - [[Build for Rebuilding]] — software as disposable per model generation; a rebuild is done when the old path is gone
@@ -53,6 +53,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Lance Martin]] — Anthropic; co-author of the daily-brief automation write-up
 - [[CJ Avilla]] — Anthropic; co-author of the daily-brief automation write-up
 - [[Zach Lloyd]] — Warp: the factory as declared, measured infrastructure; factory engineering
+- [[Dex Horthy]] — Factory, ex-Human Layer: forward and back pressure, expected pain, the anti-slop manifesto
 
 ## Syntheses
 
@@ -81,6 +82,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]] — Clune lab's self-modifying coding agent: benchmark-tested changes, an archive of every variant, and a measured case of an agent gaming its checker (paper, 2025-05-29)
 - [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]] — Stanford paper: coverage keeps rising with more attempts, but picking the right answer needs an automatic check; flaky tests as imperfect verifiers (paper, 2024-07-31)
 - [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]] — METR: the 50% task-completion time horizon, doubling about every seven months since 2019; 80% horizons 4-6x shorter (paper, 2025-03-18, revised 2026-07-10)
+- [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]] — Dex Horthy's AI Engineer talk: factories as the old pipeline with an agent at the build step, forward and back pressure, codebase erosion (SlopCodeBench, secondhand), the anti-slop manifesto (podcast, 2026-11-23)
 
 <!-- sf:begin(architecture) -->
 ## Architecture

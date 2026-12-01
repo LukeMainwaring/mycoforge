@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-07-10
-updated: 2026-11-05
+updated: 2026-12-01
 tags: [meta]
 ---
 
@@ -63,5 +63,9 @@ video ([[2026-11-02 Warp - How to build an agentic self improvement loop]])
 showed how its scorers are built ([[Self-Improving AI Loop]]). The same
 AI Daily Brief host's round-up of seven practices from companies' published
 accounts ([[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]) is secondhand and lightly filed; its
-one new idea is [[Agent Fleets, Not Teammates]]. The catalog
+one new idea is [[Agent Fleets, Not Teammates]]. [[Dex Horthy]]'s AI
+Engineer talk ([[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]])
+is the first source here on what unattended agents do to a codebase over
+time ([[AI Software Factory]]) and gives planning a rule, expected pain
+([[Just-in-Time Planning]]). The catalog
 lives in [[index]]; the history in [[log]].

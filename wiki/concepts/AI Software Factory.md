@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-05
+updated: 2026-12-01
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
@@ -9,6 +9,7 @@ sources:
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
+  - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
 raw:
   - raw/podcasts/2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up.md
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
@@ -16,6 +17,7 @@ raw:
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
+  - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
 related:
   - "[[AI-Native Company]]"
   - "[[Company Brain]]"
@@ -26,6 +28,8 @@ related:
   - "[[Zach Lloyd]]"
   - "[[Skill Evolution]]"
   - "[[Stigmergic Coordination]]"
+  - "[[Dex Horthy]]"
+  - "[[Just-in-Time Planning]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -189,3 +193,66 @@ Warp's own throughput rose 40% in a month of tuning (detail in
 [[Token Efficiency]]). That is a gain inside a running factory, not a
 before-and-after against no factory, so it neither supports nor refutes the
 order-of-magnitude claim above.
+
+## Forward pressure and back pressure
+
+[[Dex Horthy]] ([[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]) starts from the
+pre-AI pipeline: tracker, build, tests, pull request, CI, staged rollout,
+monitoring, customer feedback back to the tracker. "All you need to do to
+make this agentic is replace someone builds the thing with an agent builds
+the thing," and most of what makes a factory good "is stuff we've kind of
+had for decades." Lloyd calls the factory a new layer of developer
+infrastructure; Horthy calls it the old pipeline with one step swapped. Two
+terms organize the rest:
+
+- **Forward pressure** is what starts work without a person: feature
+  requests routed straight in, or an incident that pages someone with a
+  proposed pull request attached, not a stack trace. Warp's monitor filing
+  issues and the Slack access point above are forward pressure.
+- **Back pressure** is what improves the result before a person sees it:
+  agent code review, agent testing, CI, linters, and for a few teams formal
+  verification. The build step now takes minutes or hours while review and
+  testing done the old way still take hours or days
+  ([[Verification Bottleneck]]), so back pressure is where the factory's
+  investment goes. The agent has to be able to build, run and look at what
+  it made (screenshots, a browser, curl, an iOS build) to climb toward a
+  result on its own.
+
+> [!claim] Verification is the part of a software factory that cannot be bought
+> confidence: low · status: supported
+> evidence: "I don't think anyone can sell you verification of your code
+> because only you know"; compute and dev environments, the harness, and a
+> control plane for sessions, plans, automations, events and governance are
+> listed as things a team can buy or bring — [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]].
+> One practitioner's opinion, no data, auto captions. Horthy joined Factory,
+> a vendor of that control plane, a week before the talk, so the claim cuts
+> against the speaker's interest. It narrows Lloyd's stack above: layers 2
+> to 5 and 7 are purchasable, and the scorers in layer 6 are the team's own.
+
+## What unattended agents do to the codebase
+
+> [!claim] Agents left unattended do not keep a codebase maintainable as features accumulate
+> confidence: low · status: supported
+> evidence: "unattended models don't do a great job of maintaining and
+> improving codebase quality over time"; SlopCodeBench has a model solve a
+> problem in checkpoints, one feature after another, and "measures a
+> model's ability to evolve a codebase over time", scored on correctness
+> and on quality metrics such as cyclomatic complexity and lines per
+> symbol; the best score cited is about 16% — [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]].
+> The speaker's summary of a benchmark Horthy helped research (Gabe
+> Orlanski's lab, University of Wisconsin). The paper is not in `raw/`, the
+> auto captions garble the model names, and the scores will date. The
+> contrast drawn is with one-shot results: a model can clone a large
+> program when the whole problem is known in advance, which is not how most
+> software is written.
+
+Horthy adds that some patterns the benchmark flags are more common in
+current models than in those of six months earlier ("the slop is amplifying
+over time"), which is a reading of data this KB has not seen. The same
+passage cites a study (captioned "Pharos", unread) of more incidents per
+pull request and about 30% of pull requests merging without review. The
+practices offered against erosion: lint rules written against agent habits,
+planning scaled to what is hard to change ([[Just-in-Time Planning]]), and
+a person who still understands the system. No page here covered codebase
+quality over time before this source; the benchmark paper is the gap to
+fill before this claim rises above low.

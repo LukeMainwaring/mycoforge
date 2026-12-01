@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-29
+updated: 2026-12-01
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -12,6 +12,7 @@ sources:
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]]"
+  - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
 raw:
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
   - raw/articles/2026-05-06 The Founders Playbook (Anthropic).pdf
@@ -22,6 +23,7 @@ raw:
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
   - raw/papers/2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling.md
+  - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
 related:
   - "[[AI Software Factory]]"
   - "[[AI-Native Role Archetypes]]"
@@ -36,6 +38,8 @@ related:
   - "[[Stigmergic Coordination]]"
   - "[[Zach Lloyd]]"
   - "[[Agent Fleets, Not Teammates]]"
+  - "[[Dex Horthy]]"
+  - "[[Company Brain]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -194,6 +198,42 @@ benchmark setting.
 > Two benchmarks, and mostly correct answers being failed, not wrong ones
 > passed; the paper reports that removing the flaky SWE-bench problems
 > leaves its results similar.
+
+## The cost asymmetry
+
+[[Dex Horthy]]'s anti-slop manifesto, read out in
+[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]], states
+the bottleneck as a price gap and defines slop by it: work is slop "when we
+put less effort into producing something than we ask their consumer on the
+other end to spend understanding it." Using AI does not make work slop;
+passing it on without owning its quality does.
+
+> [!claim] The cost of producing work is approaching zero while the cost of reviewing it stays about constant
+> confidence: low · status: supported
+> evidence: "the cost of producing a thousand-line PR or a 10-page doc is
+> approaching zero, but the cost of reviewing it is still fairly constant";
+> a swarm of agents "can produce more work in a single day than a human can
+> review in their entire career" — [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]].
+> Argued in a manifesto, not measured; auto captions. It is the page's
+> opening claim put as a cost, and it applies to documents as much as code.
+
+> [!claim] Slop compounds: the next agent reads and copies what is already in the code and the knowledge base
+> confidence: low · status: supported
+> evidence: "the more slop sits in our knowledge base, in chat, in code,
+> the more of it the next agent reads and copies"; it spreads "when we
+> repeatedly work around problems instead of solving them correctly" and
+> comes from tools "not biased towards subtracting" — [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]].
+> Asserted, no data. Same direction as the stale-context claim in
+> [[Company Brain]] and the erosion claim in [[AI Software Factory]].
+
+Horthy's position on where people stay: agent reviewers, linters and
+verifiers are "very useful" but "not sufficient"; a person still
+reviews some subset, and "what subset, of course, depends on the stakes"
+([[Tiered Autonomy]]). People may stop reading most code and review a plan,
+a design or a result instead. Unreviewed output is fine where it does not
+undermine the outcome, such as prototypes and side projects. This KB's
+anti-padding rule is the same defence applied to a wiki: every padded page
+is something the next session reads.
 
 ## Verification after merge
 
