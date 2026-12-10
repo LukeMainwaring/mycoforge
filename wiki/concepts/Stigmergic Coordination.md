@@ -6,10 +6,12 @@ sources:
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
   - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
   - raw/podcasts/2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn).md
   - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[Verification Bottleneck]]"
   - "[[Tiered Autonomy]]"
@@ -98,6 +100,19 @@ they play, a feedback loop most categories lack. His portable version is
 "letting the work carry the context": more agents create more coordination
 overhead, and a shared, current record shows what changed, who owns the next
 step and what is unresolved.
+
+## The counter-case that kept PRs
+
+Anthropic hit the review backlog Spawn describes and kept the PR
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]): classifiers
+decide whether a change needs two human approvals, one or none, and about a
+third merge with no human review ([[Tiered Autonomy]]). Two points of
+contrast. When a change breaks main, PR Steward "waits until main is fixed
+and then updates the rest of the branches, instead of every branch trying
+to figure out how to fix it", where at Spawn whichever agent lands second
+does the update. And its revert rate, 1.6 per 1,000 merged changes in
+October 2026, is not comparable with Spawn's 0.9%: different codebases and
+periods, both self-reported, and neither counts breaks fixed forward.
 
 ## A second case: a database as the trail
 

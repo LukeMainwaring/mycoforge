@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-29
+updated: 2026-12-10
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -14,6 +14,7 @@ sources:
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
   - "[[2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/podcasts/2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up.md
   - raw/podcasts/2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI.md
@@ -26,6 +27,7 @@ raw:
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
   - raw/papers/2025-05-29 Darwin Godel Machine - Open-Ended Evolution of Self-Improving Agents.md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[Skill Evolution]]"
   - "[[AI-Native Company]]"
@@ -228,6 +230,19 @@ agents reporting bugs as they play, "not the type of thing that you're going
 to get in many categories of products." Whether the approach needs that
 loop, and whether other products can build one, he leaves open. It sits
 beside his objective-metric precondition above.
+
+## The loop on review policy
+
+Anthropic runs a daily loop whose output is who has to review a change
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]). "Every day we
+look at data we care about: reliability, incidents, bugs, reverts"; eval
+baselines "tell us when there is a problem", and then "we go look at the
+problem and update our classifiers", so the next change like it gets the
+right review. The source says "we" throughout: people run this loop, and
+nothing in it says an agent proposes the classifier changes. Its measure
+is outcomes, which is what the scored-trend claim below lacks. The source
+credits it with keeping quality steady while review was cut back, and with
+the team coming to trust the cut ([[Tiered Autonomy]]).
 
 ## The loop on the factory itself
 

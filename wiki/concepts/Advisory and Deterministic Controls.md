@@ -9,6 +9,7 @@ sources:
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
   - "[[2026-10-08 Building Effective Agent Automations (Anthropic)]]"
   - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
@@ -16,6 +17,7 @@ raw:
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
   - raw/articles/2026-10-08 Building Effective Agent Automations (Anthropic).md
   - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[Skill Evolution]]"
   - "[[AI-Native SDLC]]"
@@ -145,6 +147,28 @@ deterministic side: "keep hard limits as backstops", "keep required
 approvals", and "narrow tools that enforce a boundary". The two fit the
 claim at the top of this page: instructions were never what made a policy
 hold. See [[Harness Calibration]].
+
+## A deterministic policy over model signals
+
+Layer 3 above says findings never approve or block and approval stays
+human. On its own repos Anthropic has since made the approval rule itself
+a policy: Claude Approvals is "a deterministic system that runs a certain
+set of checks on every change and defines who should approve it", which
+"could be a human approval, code review, or any other signal we care about"
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]). The rule is
+deterministic; its inputs are model classifiers that read the change, so
+it can say "what kind of changes are allowed to be made to this file"
+where a path rule can only say the file is sensitive. The classifiers are
+tested on held-out history before they are switched on, and a monitor
+fires "whenever our target metrics go off the rails."
+
+Layer 4 has a counterpart too: a default policy, team overrides in nested
+policy files, and one process for changing any policy or classifier. One
+classifier loosens the rules on purpose, "break glass" for a PR that is
+part of an incident response. The tiers this produces are on
+[[Tiered Autonomy]]. None of this touches the claim at the top: the model
+judges the change, and a rule outside the model decides what that
+judgment is allowed to do.
 
 ## Unattended runs
 

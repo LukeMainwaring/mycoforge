@@ -1,15 +1,17 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-11-02
+updated: 2026-12-10
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[AI-Native Company]]"
   - "[[Verification Bottleneck]]"
@@ -90,6 +92,12 @@ the artifacts and the gates.
 > see [[Stigmergic Coordination]]. The record half survives in another form:
 > Spawn keeps every call as text in the repo and replays agent work from
 > text logs, but nothing in it is an approval. One company's self-report.
+> Anthropic's own practice sits between the two: it kept the PR as the unit
+> every change passes through, but "who approved it" is now a policy's
+> output, and "about a third went in with no human review at all, where
+> policy allows" — [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]].
+> That supports the handoff half against Spawn and changes what the audit
+> trail records at the approval step.
 
 Adoption order: prompt each step by hand first; the end state is a loop in
 which each accepted artifact fires the next gate and "human attention
@@ -132,6 +140,32 @@ minimum bar** (record ID in every artifact, commit SHA in every record, two
 sources of truth accepted). This is the incumbent path that the
 startup-advantage claim in [[AI-Native Company]] says is slow: unwinding is
 replaced by wrapping.
+
+## The vendor's own practice, three months on
+
+[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]] describes review on
+the Claude Code and Claude app repos. Set beside the plays:
+
+- **AI in the PR review loop.** The playbook says findings never approve or
+  block and branch protection keeps approval human. In practice a green
+  review, a security scan and risk classifiers are enough for lower-risk
+  changes, and human approval is kept for named risk classes
+  ([[Tiered Autonomy]]). The source's reason: "If a person still has to
+  approve every change, people are still the limit."
+- **Continuous evals in CI.** "Every incident becomes an eval" was done in
+  bulk: 12 months of incidents, reverts and blocked canaries became the set
+  the reviewer and the classifiers are tuned on ([[Verification Bottleneck]]).
+- **`CLAUDE.md`.** The team rewrote its coding standards "to be more clear
+  about what we expect to help Claude get it right the first time."
+- **Managed settings.** A default policy covers most code, teams override
+  it per folder or product, and changes to any policy or classifier go
+  through one central process ([[Advisory and Deterministic Controls]]).
+
+The playbook's lagging indicators, with numbers for claude.ai on the web:
+median wait for approval from 5 hours to 2, landing to production from 11
+to 4, first push to production from 21 to 8, over about three months.
+"Approvals is one part of that. Continuous deployment and faster, more
+reliable review are in there too." Self-reported, one product.
 
 ## Rhyme with this KB
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-11-29
+updated: 2026-12-10
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
@@ -9,6 +9,7 @@ sources:
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
@@ -16,6 +17,7 @@ raw:
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
   - raw/papers/2025-03-18 Measuring AI Ability to Complete Long Software Tasks.md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[AI-Native SDLC]]"
   - "[[Advisory and Deterministic Controls]]"
@@ -25,6 +27,7 @@ related:
   - "[[Organizational Legibility]]"
   - "[[Stigmergic Coordination]]"
   - "[[Build for Rebuilding]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, governance, autonomy]
 ---
@@ -34,7 +37,9 @@ tags: [ai-native, governance, autonomy]
 How much an agent may do on its own is not a single switch in the
 [[AI-Native SDLC]]. It scales along several axes at once, and every axis stops
 at the same place: the production gate. One practitioner runs past it and
-keeps a gate only at irreversibility ([[Stigmergic Coordination]]).
+keeps a gate only at irreversibility ([[Stigmergic Coordination]]). The
+vendor whose playbook set that gate now lands its own low-risk changes with
+no human review and keeps people on named risk classes.
 
 > [!claim] Agent autonomy is earned by guardrail maturity and bounded by the production gate, never switched on flat
 > confidence: medium · status: contested
@@ -59,6 +64,18 @@ keeps a gate only at irreversibility ([[Stigmergic Coordination]]).
 > production-gate half does not, at least for one ten-person company's
 > self-report against a vendor playbook and vendor-collected testimonials.
 > On this account the gate's place is irreversibility, not production.
+> A second departure, from the playbook's own vendor: by early November 2026
+> "96% of our changes across our web and desktop, mobile and CLI repos went
+> in with one human or fewer, and about a third went in with no human review
+> at all, where policy allows"; a person is still required for "billing,
+> handling user data, security, logging in, or managing credentials" and for
+> compliance paths — [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]].
+> The one human is usually the author. The source does not say who
+> authorizes a release, so it contradicts the playbook's human approval on
+> every PR directly, and the production gate only as far as the continuous
+> deployment it mentions follows a merge. On this account the gate's place
+> is risk class. The ladder half is supported again: review went from two
+> humans to one to none as the evals and a daily outcome check held.
 
 ## The axes
 
@@ -90,6 +107,68 @@ keeps a gate only at irreversibility ([[Stigmergic Coordination]]).
   don't have to identify everything all at once… an ounce of prevention"
   ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]). The same
   rungs as the playbook's guardrail-maturity path, stated as a general policy.
+
+## By risk class, tuned on outcomes
+
+Anthropic's account of its own code review, three months after the playbook
+(Mohamed Hegazy, [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]):
+PRs for Claude Code and the Claude apps "were doubling roughly every 45
+days", and "any approach that relies on humans looking at everything will
+not keep up." The approval rule became a policy, sold as Claude Approvals:
+"a deterministic system that runs a certain set of checks on every change
+and defines who should approve it." Classifiers put each change in a tier:
+
+- **Two humans** for paths where a mistake costs most or a regulation says
+  so: billing, user data, security, login, credentials, compliance.
+- **One human** for lower-risk changes whose signals (code review, security
+  scan, risk classifiers) are green. Usually that is the person who asked
+  Claude for the change; they read it and click merge.
+- **None** for lower-risk changes where policy allows, "while still having a
+  monitor that goes off whenever our target metrics go off the rails."
+
+> [!claim] Which changes need a human reviewer can be set by classifiers tuned on past outcomes, and most changes then land with one human or none
+> confidence: medium · status: supported
+> evidence: the weekly share of merged PRs with one human or fewer went from
+> 61.9% (week of June 29, 2026) to 95.9% (week of November 2) while PRs
+> merged per weekday rose from about 600 to between about 3,800 and 5,100;
+> "about a third went in with no human review at all, where policy allows."
+> The classifiers were tuned "on historic data, with a set held out", built
+> from 12 months of incidents, reverts, fix-forwards, trending public issues
+> and blocked canary releases — [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]].
+> A vendor on its own repos, in a post that promotes the product. "One human
+> or fewer counts a human author plus anyone who approved the final commit",
+> so the one human is usually the author, and the series ends before changes
+> began moving to a code host where the tool does not run. The safety
+> evidence offered is a revert rate ([[Verification Bottleneck]]); incident
+> counts are not given.
+
+What the team reports from getting there, each one team's experience:
+
+- **A description beat a decision tree.** The first classifier weighed risky
+  files, a general risk analysis and change size in "a multi-vector decision
+  tree"; recall was fine but "we were flagging too many safe changes." What
+  worked was describing the product, where its risks are and where fixes
+  are expensive, and asking a model whether the change needs a person. The
+  same direction as [[Harness Calibration]].
+- **A change that cannot be classed low-risk points at the design.** Loading
+  most components in the Claude Code CLI's startup path made any exception
+  a possible crash on startup, so the path was cut down to the smallest set
+  needed to start. That "allowed us to isolate the risk into significantly
+  smaller components."
+- **Trust lagged the policy.** With zero approvals allowed, "we still saw
+  people requesting code reviews, and blocking their own changes until
+  someone had reviewed them." Trust came from the daily outcome check, not
+  from the tool.
+- **One policy for every product did not work.** Across a CLI, a desktop
+  app, an API and a backend service a single risk classification "is either
+  too strict or too loose." Teams now override a default in nested policy
+  files, and changes to any policy or classifier follow one central
+  process. Teams have written classifiers for risk, architecture
+  invariants, decisions that need a person, and "break glass" during an
+  incident.
+- **Re-approval follows the change, not the push.** An approval stands
+  while later commits "stay within your comments and do not add risk or
+  scope."
 
 ## How long a task to hand over
 
@@ -158,6 +237,12 @@ agent, deciding whether the previous stage's output continues or is escalated
 to a human." The playbook's closing line: "The loop keeps running. Human
 judgement stays above it."
 
+Anthropic's own repos no longer require the human approval on every change
+(above). The tool it built to carry a PR from approval to merge keeps the
+other half of the rule: PR Steward resolves merge conflicts and failing
+tests and "is designed not to approve or merge anything itself"
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]).
+
 This is the enterprise version of the human/AI review boundary in
 [[Verification Bottleneck]], made explicit as tiers rather than recalibrated by
 feel, and it is what the policy layer in a [[Self-Improving AI Loop]] looks
@@ -182,6 +267,9 @@ secondhand ([[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Di
   a long handoff "traces back to that responsible person"
   ([[Organizational Legibility]]).
 - Snap reportedly puts more than half its agent investment into guardrails.
+
+Anthropic is the one firsthand case with numbers: two, one or no human
+approvals by risk class (above).
 
 The cases agree that someone has to own the result. They do not agree on where
 the review gate sits.

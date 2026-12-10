@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-01
+updated: 2026-12-10
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
@@ -10,6 +10,7 @@ sources:
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
   - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/podcasts/2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up.md
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
@@ -18,6 +19,7 @@ raw:
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
   - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[AI-Native Company]]"
   - "[[Company Brain]]"
@@ -228,6 +230,37 @@ terms organize the rest:
 > a vendor of that control plane, a week before the talk, so the claim cuts
 > against the speaker's interest. It narrows Lloyd's stack above: layers 2
 > to 5 and 7 are purchasable, and the scorers in layer 6 are the team's own.
+
+## One factory's numbers
+
+Anthropic's account of review on its own repos
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]) is a factory seen
+from the back-pressure side. Merged changes per week across the web and
+desktop, mobile and CLI repos went from 3,099 in the first week of June
+2026 to 38,876 in the week of November 9. The source draws it as two
+loops: for every change, Claude writes what a person asked for, signals and
+policy (code review, security scan, risk classifiers) decide whether it
+lands with two humans, one or none; every day, outcomes are checked against
+baselines and the classifiers updated ([[Tiered Autonomy]],
+[[Self-Improving AI Loop]]).
+
+Against the pages above:
+
+- Its metrics are Lloyd's (human touches per PR, revert rate), and like his
+  they assume the PR as the unit of work.
+- Its policy is a set of versioned files, a default with nested overrides
+  per folder, product or org. That is a declared artifact for the review
+  stage, short of Lloyd's whole-factory declaration.
+- PR Steward is back pressure after approval: it fixes merge conflicts and
+  failing tests without approving or merging, and when a change breaks
+  main "it waits until main is fixed and then updates the rest of the
+  branches, instead of every branch trying to figure out how to fix it."
+- The reviewer and the policy engine are products the source sells. The
+  eval set came from the team's own incidents, and the classifier that
+  worked starts from the team's description of its product and where its
+  risks are. That fits Horthy's claim above.
+
+Vendor self-report; the figures are on [[Verification Bottleneck]].
 
 ## What unattended agents do to the codebase
 

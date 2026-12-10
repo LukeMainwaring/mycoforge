@@ -70,5 +70,9 @@ time ([[AI Software Factory]]) and gives planning a rule, expected pain
 ([[Just-in-Time Planning]]). Anthropic's [[Lance Martin]] on harness
 anti-patterns ([[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]])
 added [[Harness Calibration]]: structure built for an older model should
-come out as models improve. The catalog
+come out as models improve. Its account of its own code review
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]) put numbers on
+review scaled to risk: two, one or no human approvals, set by classifiers
+tuned on past incidents and reverts ([[Tiered Autonomy]],
+[[Verification Bottleneck]]). The catalog
 lives in [[index]]; the history in [[log]].

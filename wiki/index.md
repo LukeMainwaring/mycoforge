@@ -20,7 +20,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[AI-Native Role Archetypes]] — Dorsey's IC/DRI/AI-founder × Claude Code's hiring profiles × the founder archetype
 - [[AI-Native Startup Lifecycle]] — Idea/MVP/Launch/Scale remapped: exit criteria and AI-specific failure modes
 - [[Founder as Orchestrator]] — founder as director of agents; the inverted failure modes of effortless building
-- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner; producing got cheap, reviewing did not, and slop compounds
+- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner; producing got cheap, reviewing did not, and slop compounds; Anthropic's outcome-tuned review and revert rate
 - [[Just-in-Time Planning]] — prototypes replace design docs when building is cheap; plan in proportion to expected pain
 - [[Everyone Ships]] — non-technical staff ship the 0→1 prototype; the mechanisms that make it systemic
 - [[Fix the Principle, Not the Example]] — how a self-improving loop learns from corrections without overfitting; Cainex's back-tested loop
@@ -28,7 +28,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Prototype, Dogfood, Productionize]] — internal agents that earn it become product; building with AI teaches harness design
 - [[AI-Native SDLC]] — six stages as a loop; the committed-artifact chain (intent → spec → plan → diff → PR → incident) as handoff and audit trail
 - [[Advisory and Deterministic Controls]] — skills advise, hooks enforce; the layered control model and where each layer runs
-- [[Tiered Autonomy]] — autonomy scaled by deviation, environment, change size, and guardrail maturity; stops at the production gate; METR's time horizon: seven-month doubling at 50%, 4-6x shorter at 80%
+- [[Tiered Autonomy]] — autonomy scaled by deviation, environment, change size, and guardrail maturity; stops at the production gate, contested by Spawn and by Anthropic's own two/one/zero human approvals by risk class; METR's time horizon: seven-month doubling at 50%, 4-6x shorter at 80%
 - [[Token Efficiency]] — cost per successful task as the unit; routing, plan/execute model split, cost per accepted PR (Warp's $80 → $15–20), benchmarks on your own runs, fine-tuned open models
 - [[Progressive Disclosure]] — metadata at the top of knowledge files so agents load only the slice they need; this KB is one
 - [[Skill Evolution]] — agents improving their own skills from traces; WikiSkill's persistent wiki between raw and skills, gated and rolled back; Warp's Skill Doctor, gated by a person; DGM's archive of every variant vs a better-than-best gate
@@ -85,6 +85,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]] — METR: the 50% task-completion time horizon, doubling about every seven months since 2019; 80% horizons 4-6x shorter (paper, 2025-03-18, revised 2026-07-10)
 - [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]] — Dex Horthy's AI Engineer talk: factories as the old pipeline with an agent at the build step, forward and back pressure, codebase erosion (SlopCodeBench, secondhand), the anti-slop manifesto (podcast, 2026-11-23)
 - [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] — Lance Martin on harness anti-patterns for current models: verification rituals, per-step review, fixed process, narrow tools, forced delegation, hidden or undersized budgets, boosters; toy-benchmark costs (article, 2026-12-08)
+- [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]] — Mohamed Hegazy on how Anthropic decides which changes need a human reviewer: classifiers tuned on outcomes, two/one/zero approvals by risk, a daily outer loop; vendor self-report (article, 2026-12-08)
 
 <!-- sf:begin(architecture) -->
 ## Architecture

@@ -4,8 +4,10 @@ created: 2026-12-10
 updated: 2026-12-10
 sources:
   - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
+  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
 raw:
   - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
+  - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
 related:
   - "[[Build for Rebuilding]]"
   - "[[Advisory and Deterministic Controls]]"
@@ -15,6 +17,7 @@ related:
   - "[[Token Efficiency]]"
   - "[[Unattended Agent State]]"
   - "[[Lance Martin]]"
+  - "[[Tiered Autonomy]]"
 confidence: medium
 tags: [ai-native, agents, harness]
 ---
@@ -82,6 +85,13 @@ docstrings; its replacement says to match the surrounding code's "comment
 density, naming, and idiom". A rule became a principle the model applies to
 the case, the same move as [[Fix the Principle, Not the Example]].
 
+A second case from the same company, outside the harness: the first
+classifier for which code changes need a human reviewer was "a multi-vector
+decision tree" that flagged too many safe changes, and it lost to a
+description of the product and its risks handed to a model
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]], detail in
+[[Tiered Autonomy]]).
+
 ## General tools
 
 > [!claim] A capable model does more with a general tool it understands than with a narrow tool built for one action
@@ -129,6 +139,11 @@ their order or completeness matters," and "For the rules you keep, say when
 they apply and why." Effort is set with the effort parameter, not with
 wording: "If work looks shallow, try higher effort before adding
 instructions."
+
+"Keep required approvals" has a worked case in Anthropic's review policy:
+most changes lost their second human reviewer, while billing, user data,
+security, login, credentials and compliance paths kept theirs
+([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]).
 
 For unattended runs the source adds one piece of structure: a tool for the
 agent to report problems with its task or environment ([[Unattended Agent State]]).
