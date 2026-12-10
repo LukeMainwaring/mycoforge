@@ -1,17 +1,19 @@
 ---
 type: concept
 created: 2026-09-06
-updated: 2026-11-05
+updated: 2026-12-10
 sources:
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
   - raw/podcasts/2026-11-03 Latent Space - The 2026 Software Factory Infra Stack - Zach Lloyd.md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[Zach Lloyd]]"
   - "[[Skill Evolution]]"
@@ -21,6 +23,7 @@ related:
   - "[[Verification Bottleneck]]"
   - "[[Just-in-Time Planning]]"
   - "[[Company Brain]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, cost]
 ---
@@ -125,3 +128,15 @@ It does not contradict the unit. The CEO would "love to use a cheaper model",
 but in Spawn's account only one model's tasks succeeded at all, so cost per
 successful task was set by the denominator. The same compatibility reading
 as above, at a larger number; one company's self-report.
+
+## Cost from the harness itself
+
+[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] prices structure a
+newer model no longer needs: on a toy benchmark, a per-step reviewer raised
+cost per ticket about 89%, forced delegation about 55%, a re-check rule
+about 23% and "be extra careful" about 11%, none with an accuracy gain. It
+also shows the unit failing from the other side: a visible token budget set
+too low cut late-shift tickets resolved to 41%, so the saving came out of
+the successes. Effort is set with the effort parameter, not with prompt
+wording. The claims and their caveats (planted patterns, the authors'
+"illustrative") are on [[Harness Calibration]].

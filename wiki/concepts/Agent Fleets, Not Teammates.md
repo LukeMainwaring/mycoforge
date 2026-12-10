@@ -1,13 +1,15 @@
 ---
 type: concept
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-10
 sources:
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
   - raw/podcasts/2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn).md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[AI-Native Company]]"
   - "[[Stigmergic Coordination]]"
@@ -15,6 +17,7 @@ related:
   - "[[Verification Bottleneck]]"
   - "[[Tiered Autonomy]]"
   - "[[Nathaniel Whittemore]]"
+  - "[[Harness Calibration]]"
 confidence: low
 tags: [ai-native, agents, opinion]
 ---
@@ -50,13 +53,28 @@ seeing AI as a chat window to seeing it as something that does work on its own.
 ## Why roles backfire
 
 > [!claim] Splitting agents by job function (planner, coder, tester, reviewer) costs more in coordination than it gains
-> confidence: low · status: supported
+> confidence: medium · status: supported
 > evidence: per the host, Anthropic's multi-agent guidance found that
 > splitting by role "tends to backfire. Each handoff becomes a game of
 > telephone"; in one experiment role-split agents "spent more effort
 > coordinating with each other than actually doing the work" —
 > [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]].
 > Secondhand; the Anthropic guidance itself is not in `raw/`.
+> Firsthand from Anthropic: "Across several enterprise deployments, we found
+> that a single agent using skills to manage its context often outperformed a
+> pre-defined team of specialist sub-agents"; the guidance is to "avoid fixed
+> sub-agent roles (e.g., roles that mirror your org chart)" and let the model
+> "divide work by the context each part needs". On a toy benchmark, requiring
+> delegation to a specialist raised cost per ticket about 55% over offering
+> it, and the lead agent "often looked up the same order anyway" —
+> [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. Raised from low to
+> medium on this: the vendor now says it directly. No numbers for the
+> deployments, and the article it links for them is not in `raw/`.
+
+The same source separates roles from delegation. It does not argue against
+sub-agents: current models delegate "without being told", so the harness
+says when delegation is worthwhile and does not force it
+([[Harness Calibration]]).
 
 [[Stigmergic Coordination]] makes the same diagnosis from Spawn's experience,
 where agents announcing changes to each other became the bottleneck, but with a

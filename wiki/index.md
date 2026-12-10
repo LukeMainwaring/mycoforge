@@ -37,6 +37,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Unattended Agent State]] — Anthropic's daily-brief pattern: read-only preferences vs read-write state, per-source bookmarks, append-only ledger, verify then confirm then record; what `/scout` has and lacks
 - [[Stigmergic Coordination]] — agents coordinate through the code, not messages: Spawn's no-PR, fix-forward, hourly-convergence engineering; the gate moves to irreversibility
 - [[Agent Fleets, Not Teammates]] — one host's case that agents organize as an orchestrator plus disposable sub-agents over shared context, not a roster of named teammates; low confidence
+- [[Harness Calibration]] — harness structure that patched an older model over-constrains the next: redundant checks, fixed steps, narrow tools, forced delegation, undersized budgets; what stays (hard limits, approvals, final checks)
 
 ## People
 
@@ -50,7 +51,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Nathaniel Whittemore]] — AI Daily Brief host: the dissents and additions to the 30-features list
 - [[Tu Vu]] — Google Research; WikiSkill corresponding author, also on the EvoSkill baseline and SealQA benchmark
 - [[Garry Tan]] — YC president; author of gbrain, the database-backed company brain behind the belief ledger
-- [[Lance Martin]] — Anthropic; co-author of the daily-brief automation write-up
+- [[Lance Martin]] — Anthropic; co-author of the daily-brief automation write-up; author of the harness anti-patterns article
 - [[CJ Avilla]] — Anthropic; co-author of the daily-brief automation write-up
 - [[Zach Lloyd]] — Warp: the factory as declared, measured infrastructure; factory engineering
 - [[Dex Horthy]] — Factory, ex-Human Layer: forward and back pressure, expected pain, the anti-slop manifesto
@@ -83,6 +84,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]] — Stanford paper: coverage keeps rising with more attempts, but picking the right answer needs an automatic check; flaky tests as imperfect verifiers (paper, 2024-07-31)
 - [[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]] — METR: the 50% task-completion time horizon, doubling about every seven months since 2019; 80% horizons 4-6x shorter (paper, 2025-03-18, revised 2026-07-10)
 - [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]] — Dex Horthy's AI Engineer talk: factories as the old pipeline with an agent at the build step, forward and back pressure, codebase erosion (SlopCodeBench, secondhand), the anti-slop manifesto (podcast, 2026-11-23)
+- [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] — Lance Martin on harness anti-patterns for current models: verification rituals, per-step review, fixed process, narrow tools, forced delegation, hidden or undersized budgets, boosters; toy-benchmark costs (article, 2026-12-08)
 
 <!-- sf:begin(architecture) -->
 ## Architecture

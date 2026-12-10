@@ -1,15 +1,17 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-11-29
+updated: 2026-12-10
 sources:
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[Company Brain]]"
   - "[[Just-in-Time Planning]]"
@@ -18,6 +20,7 @@ related:
   - "[[AI-Native Company]]"
   - "[[Founder as Orchestrator]]"
   - "[[Tiered Autonomy]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -56,6 +59,13 @@ and the startups count the rebuilding itself as competitive advantage.
 
 One measured rate of capability change is METR's 50% time horizon; see
 [[Tiered Autonomy]].
+
+The same rule applies to the harness around the model, where the rebuild is
+mostly deletion: for the Claude 5 generation, Claude Code removed over 80% of
+its system prompt "with no measurable loss on coding evaluations" —
+[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. That is the vendor's
+version of Spawn's line above about things added for the last model. See
+[[Harness Calibration]].
 
 Commure's completion rule, from Tanay Tandon: "A rebuild isn't done when the
 new path ships. It's done when the old path is gone." Teardown "always lost the

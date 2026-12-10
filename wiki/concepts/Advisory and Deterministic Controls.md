@@ -1,19 +1,21 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-10-23
+updated: 2026-12-10
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
   - "[[2026-10-08 Building Effective Agent Automations (Anthropic)]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
   - raw/articles/2026-10-08 Building Effective Agent Automations (Anthropic).md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[Skill Evolution]]"
   - "[[AI-Native SDLC]]"
@@ -23,6 +25,7 @@ related:
   - "[[Company Brain]]"
   - "[[Fix the Principle, Not the Example]]"
   - "[[Unattended Agent State]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, governance, guardrails]
 ---
@@ -131,6 +134,17 @@ harness fixed and evolves only the advisory layer (skills), while a
 deterministic gate, a validation score the harness computes, decides what
 stays ([[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]). The skill makes the behavior likely; the gate makes a bad
 skill impossible to keep.
+
+## Thinning the advisory layer
+
+[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] is about layer 1 only.
+Its advice for current models is to cut advisory text that patched an older
+model (re-check rituals, emphasis words, prescribed steps) and to give each
+remaining rule its scope and reason. What it says to keep is the
+deterministic side: "keep hard limits as backstops", "keep required
+approvals", and "narrow tools that enforce a boundary". The two fit the
+claim at the top of this page: instructions were never what made a policy
+hold. See [[Harness Calibration]].
 
 ## Unattended runs
 

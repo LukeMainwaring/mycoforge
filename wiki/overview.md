@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-07-10
-updated: 2026-12-01
+updated: 2026-12-10
 tags: [meta]
 ---
 
@@ -67,5 +67,8 @@ one new idea is [[Agent Fleets, Not Teammates]]. [[Dex Horthy]]'s AI
 Engineer talk ([[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]])
 is the first source here on what unattended agents do to a codebase over
 time ([[AI Software Factory]]) and gives planning a rule, expected pain
-([[Just-in-Time Planning]]). The catalog
+([[Just-in-Time Planning]]). Anthropic's [[Lance Martin]] on harness
+anti-patterns ([[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]])
+added [[Harness Calibration]]: structure built for an older model should
+come out as models improve. The catalog
 lives in [[index]]; the history in [[log]].

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-01
+updated: 2026-12-10
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -13,6 +13,7 @@ sources:
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling]]"
   - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
   - raw/articles/2026-05-06 The Founders Playbook (Anthropic).pdf
@@ -24,6 +25,7 @@ raw:
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
   - raw/papers/2024-07-31 Large Language Monkeys - Scaling Inference Compute with Repeated Sampling.md
   - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[AI Software Factory]]"
   - "[[AI-Native Role Archetypes]]"
@@ -40,6 +42,7 @@ related:
   - "[[Agent Fleets, Not Teammates]]"
   - "[[Dex Horthy]]"
   - "[[Company Brain]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -148,6 +151,17 @@ merge the winner).
 > production — [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]].
 > Secondhand through the host. Medium because it agrees with the review
 > agents above and the separation of duties in [[Tiered Autonomy]].
+
+Where the second checker sits matters. Anthropic's game-maker harness had an
+evaluator agent test the app after each build stage with Opus 4.5 and moved
+it to a single check of the finished application with Opus 4.6; on a toy
+benchmark a reviewer model on every tool call raised cost per ticket about
+89% and "didn’t improve accuracy". The guidance is to "run checks on
+finished work against clear completion criteria", send specific failures
+back, limit retries, and drop "intermediate quality review steps" —
+[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. This narrows the
+claim above to finished work and does not contest it; the claim and its
+caveats are on [[Harness Calibration]].
 
 > [!claim] Calling an AI a teammate lowers the scrutiny its work gets
 > confidence: low · status: supported

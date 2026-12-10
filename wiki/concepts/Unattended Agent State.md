@@ -1,11 +1,13 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-10-23
+updated: 2026-12-10
 sources:
   - "[[2026-10-08 Building Effective Agent Automations (Anthropic)]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/articles/2026-10-08 Building Effective Agent Automations (Anthropic).md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[Belief Ledger]]"
   - "[[Advisory and Deterministic Controls]]"
@@ -13,6 +15,7 @@ related:
   - "[[Three-Layer Architecture]]"
   - "[[Lance Martin]]"
   - "[[CJ Avilla]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [memory, workflow, guardrails]
 ---
@@ -134,7 +137,14 @@ keeps between runs". That last clause names the exposure of any agent whose
 memory is files it writes itself. A per-run spending cap starts at three to
 five times a normal run and tightens with real numbers; a run that hits it
 pauses rather than fails, so "a cap set too low looks like a brief that went
-quiet", the same silent-failure shape as the unread source. Where these sit
+quiet", the same silent-failure shape as the unread source. A later article by [[Lance Martin]]
+measures the same shape with a limit the agent can see: shown a token
+countdown too small for the shift, it stopped and "wrote hand-off notes that
+nothing picked up". It adds one guardrail for unattended runs: "give Claude a
+tool to report problems with its task or environment, such as a missing
+file, a credential that doesn’t work, or a tool that fails without an
+error" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]
+([[Harness Calibration]]). Where these sit
 in the control model is in
 [[Advisory and Deterministic Controls#Unattended runs]].
 

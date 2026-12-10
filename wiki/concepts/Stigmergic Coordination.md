@@ -1,13 +1,15 @@
 ---
 type: concept
 created: 2026-11-02
-updated: 2026-11-02
+updated: 2026-12-10
 sources:
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
+  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
 raw:
   - raw/articles/2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn).md
   - raw/podcasts/2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn).md
+  - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
 related:
   - "[[Verification Bottleneck]]"
   - "[[Tiered Autonomy]]"
@@ -16,6 +18,7 @@ related:
   - "[[Organizational Legibility]]"
   - "[[AI-Native Company]]"
   - "[[Nathaniel Whittemore]]"
+  - "[[Harness Calibration]]"
 confidence: medium
 tags: [ai-native, software-engineering, coordination]
 ---
@@ -95,3 +98,16 @@ they play, a feedback loop most categories lack. His portable version is
 "letting the work carry the context": more agents create more coordination
 overhead, and a shared, current record shows what changed, who owns the next
 step and what is unresolved.
+
+## A second case: a database as the trail
+
+Anthropic's second Fermat's Last Theorem formalization gave a 1,000-agent
+team git and a shared SQL database in place of a messaging tool, and did not
+say how to use them. The lead agent set up tables (announce, assign, notes,
+subtasks, landed) and the team coordinated by writing to and reading from
+them; notes was the busiest —
+[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. It is coordination
+through a shared record, not agent-to-agent messages, at a hundred times
+Spawn's fleet. It is not Spawn's design, though: one of the tables is for
+announcements, so the agents still announced changes, to a table any agent
+could read. The tool-design point is on [[Harness Calibration]].
