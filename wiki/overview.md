@@ -1,7 +1,7 @@
 ---
 type: overview
 created: 2026-07-10
-updated: 2026-12-10
+updated: 2026-12-14
 tags: [meta]
 ---
 
@@ -74,5 +74,8 @@ come out as models improve. Its account of its own code review
 ([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]) put numbers on
 review scaled to risk: two, one or no human approvals, set by classifiers
 tuned on past incidents and reverts ([[Tiered Autonomy]],
-[[Verification Bottleneck]]). The catalog
+[[Verification Bottleneck]]). Factory's white paper
+([[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]])
+added [[Agent Readiness]], a vendor's scorecard for whether a repository is
+ready for unattended agents, filed low. The catalog
 lives in [[index]]; the history in [[log]].

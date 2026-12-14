@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-12-10
+updated: 2026-12-14
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
@@ -10,6 +10,7 @@ sources:
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2025-03-18 Measuring AI Ability to Complete Long Software Tasks]]"
   - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
+  - "[[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]]"
 raw:
   - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/articles/2026-08-20 The Claude Code Guide For Startups.pdf
@@ -18,6 +19,7 @@ raw:
   - raw/podcasts/2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently.md
   - raw/papers/2025-03-18 Measuring AI Ability to Complete Long Software Tasks.md
   - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
+  - raw/articles/2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory).pdf
 related:
   - "[[AI-Native SDLC]]"
   - "[[Advisory and Deterministic Controls]]"
@@ -28,6 +30,7 @@ related:
   - "[[Stigmergic Coordination]]"
   - "[[Build for Rebuilding]]"
   - "[[Harness Calibration]]"
+  - "[[Agent Readiness]]"
 confidence: medium
 tags: [ai-native, governance, autonomy]
 ---
@@ -107,6 +110,13 @@ no human review and keeps people on named risk classes.
   don't have to identify everything all at once… an ounce of prevention"
   ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]). The same
   rungs as the playbook's guardrail-maturity path, stated as a general policy.
+- **By repository readiness.** Factory's white paper counts the guardrails
+  per repository: yes/no signals on eight pillars add up to a level, and
+  Level 3 is "the minimum bar for production-grade autonomous operation"
+  ([[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]],
+  detail in [[Agent Readiness]]). It is the playbook's "as the guardrails
+  mature" given a threshold, by a vendor that shows no data for where the
+  threshold sits.
 
 ## By risk class, tuned on outcomes
 

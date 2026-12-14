@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-10
+updated: 2026-12-14
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
@@ -11,6 +11,7 @@ sources:
   - "[[2026-11-02 Warp - How to build an agentic self improvement loop]]"
   - "[[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]]"
   - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
+  - "[[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]]"
 raw:
   - raw/podcasts/2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up.md
   - raw/articles/2026-06-03 Running an AI-native Engineering Org (Anthropic).md
@@ -20,6 +21,7 @@ raw:
   - raw/podcasts/2026-11-02 Warp - How to build an agentic self improvement loop.md
   - raw/podcasts/2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop.md
   - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
+  - raw/articles/2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory).pdf
 related:
   - "[[AI-Native Company]]"
   - "[[Company Brain]]"
@@ -32,6 +34,7 @@ related:
   - "[[Stigmergic Coordination]]"
   - "[[Dex Horthy]]"
   - "[[Just-in-Time Planning]]"
+  - "[[Agent Readiness]]"
 confidence: medium
 tags: [ai-native, software-engineering]
 ---
@@ -262,6 +265,23 @@ Against the pages above:
 
 Vendor self-report; the figures are on [[Verification Bottleneck]].
 
+## A vendor's maturity model
+
+Factory's white paper ([[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]])
+defines the factory as a loop: signal, triage, execute, review, deploy,
+measure, with people setting intent and making judgment calls. That is
+Horthy's pipeline above, from his employer. It ranks an organization on
+five levels, from Functional to Software Factory, by scoring each
+repository on eight pillars ([[Agent Readiness]]). Level 5 adds what Lloyd's
+stack does not describe: requirements split into a graph of subtasks run in
+parallel, missions lasting days, and agents holding a standing goal.
+
+The paper's capability map assigns code review, QA and security review to
+Factory products "on one shared foundation", on the argument that context
+compounds when one system does all of them. Horthy's claim above is that
+verification cannot be bought. The paper does not argue the point, so the
+claim's status is unchanged.
+
 ## What unattended agents do to the codebase
 
 > [!claim] Agents left unattended do not keep a codebase maintainable as features accumulate
@@ -284,7 +304,8 @@ current models than in those of six months earlier ("the slop is amplifying
 over time"), which is a reading of data this KB has not seen. The same
 passage cites a study (captioned "Pharos", unread) of more incidents per
 pull request and about 30% of pull requests merging without review. The
-practices offered against erosion: lint rules written against agent habits,
+practices offered against erosion: lint rules written against agent habits
+(Factory's code-quality signals are size and complexity limits, [[Agent Readiness]]),
 planning scaled to what is hard to change ([[Just-in-Time Planning]]), and
 a person who still understands the system. No page here covered codebase
 quality over time before this source; the benchmark paper is the gap to

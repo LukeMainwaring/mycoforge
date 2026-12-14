@@ -16,7 +16,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Self-Improving AI Loop]] — closed-loop processes that fix themselves; loop anatomy; Warp's scorers (traces, 0–1 rubrics, failure isolation, daily improvement agent); a self-editing agent that gamed its checker (DGM)
 - [[Organizational Legibility]] — record everything; diarize down; the YC user manual example; precedent judges answer taste calls from recorded decisions
 - [[Company Brain]] — durable context at the center, humans at the edge, software ephemeral
-- [[AI Software Factory]] — humans write specs and tests; agents write the code; Warp's factory as declared, measured infrastructure and its eight-layer stack; forward and back pressure; codebase erosion under unattended agents
+- [[AI Software Factory]] — humans write specs and tests; agents write the code; Warp's factory as declared, measured infrastructure and its eight-layer stack; forward and back pressure; Factory's five maturity levels; codebase erosion under unattended agents
 - [[AI-Native Role Archetypes]] — Dorsey's IC/DRI/AI-founder × Claude Code's hiring profiles × the founder archetype
 - [[AI-Native Startup Lifecycle]] — Idea/MVP/Launch/Scale remapped: exit criteria and AI-specific failure modes
 - [[Founder as Orchestrator]] — founder as director of agents; the inverted failure modes of effortless building
@@ -38,6 +38,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Stigmergic Coordination]] — agents coordinate through the code, not messages: Spawn's no-PR, fix-forward, hourly-convergence engineering; the gate moves to irreversibility
 - [[Agent Fleets, Not Teammates]] — one host's case that agents organize as an orchestrator plus disposable sub-agents over shared context, not a roster of named teammates; low confidence
 - [[Harness Calibration]] — harness structure that patched an older model over-constrains the next: redundant checks, fixed steps, narrow tools, forced delegation, undersized budgets; what stays (hard limits, approvals, final checks)
+- [[Agent Readiness]] — Factory's repository scorecard: eight pillars of yes/no signals, five levels, Level 3 as the floor for unattended agents, share of repos at Level 3+ as the headline number; one vendor, low confidence
 
 ## People
 
@@ -86,6 +87,7 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[2026-11-23 AI Engineer - 12 Rules for a Software Factory That Doesn't Ship Slop]] — Dex Horthy's AI Engineer talk: factories as the old pipeline with an agent at the build step, forward and back pressure, codebase erosion (SlopCodeBench, secondhand), the anti-slop manifesto (podcast, 2026-11-23)
 - [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] — Lance Martin on harness anti-patterns for current models: verification rituals, per-step review, fixed process, narrow tools, forced delegation, hidden or undersized budgets, boosters; toy-benchmark costs (article, 2026-12-08)
 - [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]] — Mohamed Hegazy on how Anthropic decides which changes need a human reviewer: classifiers tuned on outcomes, two/one/zero approvals by risk, a daily outer loop; vendor self-report (article, 2026-12-08)
+- [[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]] — Factory's white paper: an autonomy maturity model scoring repositories on eight pillars across five levels; undated vendor marketing, file of 2026-09-21 (article/PDF, 2026-09-21)
 
 <!-- sf:begin(architecture) -->
 ## Architecture
