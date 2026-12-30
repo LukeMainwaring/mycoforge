@@ -236,10 +236,10 @@ def cues_to_timed_lines(
 def split_into_turns(
     timed_lines: list[tuple[float, str]],
 ) -> list[list[tuple[float, str]]]:
-    """Split timed lines on `>>` speaker-turn markers (YouTube manual-caption
+    """Split timed lines on `>>` speaker-turn markers (a YouTube caption
     convention). Each `>>` boundary opens a new turn; both halves of a `>>`
-    that falls mid-line keep the parent cue's start_s. Auto-caption transcripts
-    have no `>>` markers and collapse to a single turn (no behavior change)."""
+    that falls mid-line keep the parent cue's start_s. Captions without `>>`
+    markers collapse to a single turn."""
     turns: list[list[tuple[float, str]]] = [[]]
     for start_s, line in timed_lines:
         parts = re.split(r"\s*>>\s*", line)
@@ -253,7 +253,7 @@ def split_into_turns(
     return [t for t in turns if t]
 
 
-# Auto-captions often carry no punctuation at all. Without a cap, the whole
+# Some captions carry no punctuation at all. Without a cap, the whole
 # episode would merge into one "sentence" and one paragraph with one anchor.
 MAX_SENTENCE_WORDS = 100
 
@@ -346,7 +346,7 @@ def cues_to_prose(
     """Flatten cues to prose. Dedups at the line level (rolling-window absorption),
     splits on `>>` speaker-turn markers, paragraph-wraps each turn with `[MM:SS]`
     anchors at paragraph starts, and prefixes turns 2+ with `— ` (em-dash).
-    Auto-caption transcripts (no `>>`) collapse to a single turn — anchors still
+    Captions without `>>` collapse to a single turn — anchors still
     fire."""
     timed = cues_to_timed_lines(cues)
     turns = split_into_turns(timed)

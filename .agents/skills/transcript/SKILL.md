@@ -58,12 +58,12 @@ tags:
 ---
 ```
 
-Each paragraph starts with a `[MM:SS]` anchor (`[H:MM:SS]` for episodes of an hour or more), so any passage can be found again or refetched as a clip. Manual captions with `>>` speaker markers are split into turns; from the second turn on, each starts `— ` before its anchor.
+Each paragraph starts with a `[MM:SS]` anchor (`[H:MM:SS]` for episodes of an hour or more), so any passage can be found again or refetched as a clip. Captions with `>>` speaker markers are split into turns; from the second turn on, each starts `— ` before its anchor.
 
 ## Caption quality
 
 - `youtube-manual`: a file the show uploaded (regional tracks like `en-US` count). Usually the best text, sometimes with speaker turns. It may still be an uploaded machine transcript, so skim the first paragraph.
-- `youtube-auto`: YouTube's own speech recognition. No speaker labels, garbled names and jargon. Fine to summarize from; check before quoting.
+- `youtube-auto`: YouTube's own speech recognition. Garbled names and jargon, sometimes speaker turns, never speaker names. Fine to summarize from; check before quoting.
 - `youtube-auto-translated`: machine-translated speech recognition from another language. Paraphrase only, never quote.
 
 Files captured before 2026-10-25 always say `youtube-manual` (a label bug); treat their label as unknown.
@@ -73,4 +73,4 @@ The `title` comes from YouTube's metadata and is the source to trust for the epi
 ## Out of scope
 
 - Spotify, Apple Podcasts and other DRM sources: find the YouTube cross-post of the same episode.
-- Speaker labels on auto captions: use the show's official transcript page, or run WhisperX by hand.
+- Speaker names: use the show's official transcript page, or run WhisperX by hand.
