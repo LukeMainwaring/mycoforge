@@ -1,114 +1,94 @@
 ---
 type: concept
+summary: Shape knowledge files so an agent can judge relevance from metadata and an index before reading a body. Supported by one practitioner list, one paper's prompt design and one small measurement; nothing ablates it.
+answers:
+  - How should knowledge files be laid out so agents load only what they need?
+  - Why must index and log files stay out of a wiki's link graph?
+  - Does index-first reading save tokens, and by how much?
 created: 2026-09-06
-updated: 2026-10-23
-sources:
-  - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
-  - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
-  - "[[2026-10-22 ar9av obsidian-wiki (repo)]]"
-  - "[[2026-10-22 langchain-ai openwiki (repo)]]"
+updated: 2026-12-30
 raw:
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
   - raw/articles/2026-10-22 ar9av obsidian-wiki (repo).md
   - raw/articles/2026-10-22 langchain-ai openwiki (repo).md
 related:
-  - "[[Provenance Tags]]"
-  - "[[Skill Evolution]]"
   - "[[Token Efficiency]]"
   - "[[Company Brain]]"
+  - "[[Skill Evolution]]"
+  - "[[Provenance Tags]]"
   - "[[Three-Layer Architecture]]"
   - "[[Why LLM Wikis Beat RAG]]"
   - "[[Organizational Legibility]]"
   - "[[AI-Native SDLC]]"
-confidence: medium
 tags: [ai-native, knowledge-capture, architecture]
 ---
 
 # Progressive Disclosure
 
-Organize a company's knowledge so an agent loads only the slice it needs.
-[[Alex Lieberman]]'s feature 12: "use CLI tools to parse metadata in markdown
-files and traverse dependency relationships, allowing agents to be precise
-about input token usage." The host names the pattern: an
-information-architecture idea "where complexity is unpacked gradually and in
-sequence in order to not create too much context overhead when an agent is
-working" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
+## Answer
+
+Organize knowledge so an agent loads only the slice it needs: relevance
+metadata at the top of every file, a one-line-per-page index read first, and
+links the agent follows by choice. The index is for routing only. Counted as
+a node in the link graph it makes every page two hops from every other, so
+bookkeeping files are excluded from graph questions. The one cost figure:
+an index-first reader's cost per iteration stayed flat as its trace pile grew,
+where three baselines grew linearly. All of it is prescription, prompt design
+or small-sample measurement; no source ablates the metadata itself.
+
+## Claims
 
 > [!claim] Knowledge files need machine-readable metadata at the top so an agent can judge relevance without reading the body
 > confidence: medium · status: supported
-> evidence: "making sure that the metadata that an agent can reference to
-> understand whether something is useful is right there at the top of
-> knowledge files that it has access to so that it doesn't waste context
-> window on things it doesn't need" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
-> The host singles this out as the one feature on the list granular enough to
-> "actually do things differently." Same reasoning as the under-a-page rule
-> for `CLAUDE.md` in the [[AI-Native SDLC]] playbook ("anything stale is
-> taking up context for no benefit"), from the loading side rather than the
-> writing side. Prescription, no cases.
-> First non-practitioner source: WikiSkill's maintainer prompt requires each
-> `index.md` entry to give "PROBLEM + ROOT CAUSE + FIX in one or two
-> sentence[s]… specific enough that an agent can judge relevance without
-> reading the full page", and its skill proposer is given the index, not the
-> wiki — [[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]. The paper also cites progressive disclosure as a property
-> of the skill format itself. Asserted in a prompt and a citation, not
-> ablated, so confidence stays medium.
-
-It is the [[Token Efficiency]] mechanism that touches the [[Company Brain]]
-directly: the brain has to be shaped for partial reads, not just accumulated.
-The diarization rule in [[Organizational Legibility]] (synthesize recordings
-down because a context window can't hold an org's history) is the same
-constraint applied at capture time.
-
-## This KB is one
-
-MycoForge is built on exactly this pattern, and the source was not describing
-it. Every page opens with frontmatter (`type`, `sources`, `related`,
-`confidence`, `tags`) that an agent reads before the body; `index.md` is one
-line per page and is read first on every query, so drilling into a page is a
-choice; wikilinks and `related:` are the dependency graph the agent traverses;
-the MCP server's `search_kb` / `read_page` / `get_index` split is the
-CLI-tools half. The [[Three-Layer Architecture]] gives the metadata a place to
-live that the source's flat "markdown files" does not. See
-[[Why LLM Wikis Beat RAG]] for the compile-at-ingest argument the routing
-rests on.
-
-## The index is for routing, not for reasoning
-
-obsidian-wiki's one measurement ([[2026-10-22 ar9av obsidian-wiki (repo)]])
-asks structural questions of a 38-page vault ("how is X connected to Y",
-"which pages hold my vault together") with and without its CLI. The CLI
-answered in 19 seconds against 81, with 83% correct against 44%, at the same
-API cost. The accuracy gap had one cause the authors name: the plain agent
-"routed through `index.md` — which links to *every* page, so it 'found' a
-short path that means nothing", and named `index` as a most-important page.
+> basis: one practitioner's list read out by a podcast host, plus one paper's prompt. Asserted in both, tested in neither.
+> evidence:
+> - "use CLI tools to parse metadata in markdown files and traverse dependency relationships allowing agents to be precise about input token usage" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]] @ 11:07 ([[Alex Lieberman]]'s feature 12, read aloud)
+> - "making sure that the metadata that an agent can reference to understand whether something is useful is right there at the top of knowledge files that it has access to so that it doesn't waste context window on things it doesn't need" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]] @ 12:09 (the host, who calls it the feature where you "actually do things differently")
+> - "PROBLEM + ROOT CAUSE + FIX in one or two sentence" — [[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]] @ §E.2 Wiki Maintainer Agent System Prompt (the required shape of each index entry; the skill proposer is given the index, not the wiki)
+> - "agents only load relevant content at any given time, which saves context space" — [[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]] @ §1 Introduction (progressive disclosure cited as a property of the skill format)
 
 > [!claim] Bookkeeping files must be excluded from the link graph: an index that links every page makes every path two hops long and every centrality score meaningless
 > confidence: medium · status: supported
-> evidence: the misrouting above, repeated in both plain-agent runs; "the
-> graph the skills query excludes bookkeeping files, so that answer isn't
-> reachable" — [[2026-10-22 ar9av obsidian-wiki (repo)]]. Ground truth from
-> networkx. Small study: n=2 per cell, one vault, one model (Claude Sonnet),
-> and one "with" run failed because the model ignored the CLI. The wall-clock
-> gap is well outside the run-to-run spread; the accuracy figures rest on
-> fewer samples.
-> A format standard reserves the same two files, for whatever reason:
-> OpenWiki emits Google's Open Knowledge Format v0.2, in which "`index.md`
-> and `log.md` are reserved documents rather than concepts" — [[2026-10-22 langchain-ai openwiki (repo)]].
-> OKF is known here only through that README; the spec is not in `raw/`.
+> basis: one repo's own benchmark, ground truth from networkx. n=2 per cell, one 38-page vault, one model (Claude Sonnet); one "with" run failed because the model ignored the CLI.
+> evidence:
+> - "means nothing. It made the same mistake in both runs" — [[2026-10-22 ar9av obsidian-wiki (repo)]] @ §Does it actually help? (the plain agent routed through `index.md` and named `index` a most-important page; with the CLI 83% correct against 44%, 19s against 81s, same API cost)
+> - "`index.md` and `log.md` are reserved documents rather than concepts" — [[2026-10-22 langchain-ai openwiki (repo)]] @ §Open Knowledge Format (OKF v0.2) (a format standard reserves the same two files; OKF is known here only through that README)
 
-For this KB the rule is already half true: `index.md` and `log.md` are read
-first and never counted as `related:`. Anything that walks wikilinks here,
-`/connect` above all, should skip them, and the MCP server's `get_index`
-exists so a reader never has to.
+> [!claim] Index-first reading makes an optimizer's cost independent of how much raw material exists
+> confidence: low · status: supported
+> basis: one paper's cost model, at wiki sizes of 4 to 10 pages. A complexity argument with a comparison table, not a measured token bill.
+> evidence:
+> - "scales linearly with training set size" — [[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]] @ §EvoSkill (the baselines; WikiSkill's proposer is one maintainer call plus 10 to 20 ReAct turns per iteration because it reads the index first and opens pages and traces on demand)
 
-## The payoff, measured once
+## Limits
 
-[[Skill Evolution]] gives the first number. Because WikiSkill's proposer
-reads the index first and opens pages and traces only as needed, its
-optimizer cost per iteration is one maintainer call plus 10–20 ReAct turns,
-independent of how many training traces exist; the three baselines it beats
-all scale linearly with the training set because they read every trace or
-every minibatch ([[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]). That is the [[Token Efficiency]] argument for
-metadata-first reading with a cost model attached, though at wiki sizes of
-4–10 pages.
+- No source removes the metadata and measures the difference.
+- The WikiSkill evidence is a prompt and a citation, which show intent.
+- The obsidian-wiki accuracy figures rest on two runs per cell; the
+  wall-clock gap is well outside run-to-run spread, the accuracy gap is not
+  established to the same degree.
+- The OKF spec itself is not in `raw/`.
+
+## Connections
+
+- [[Token Efficiency]]: this is the token-efficiency mechanism that acts on
+  stored knowledge, where routing and model split act on the call.
+- [[Company Brain]]: a brain has to be shaped for partial reads, not only
+  accumulated.
+- [[Organizational Legibility]]: its diarization rule is the same constraint
+  applied at capture time.
+- [[AI-Native SDLC]]: the under-a-page rule for `CLAUDE.md` is the same
+  reasoning from the writing side.
+- [[Skill Evolution]]: where the cost model above comes from.
+- [[Why LLM Wikis Beat RAG]]: the compile-at-ingest argument that index-first
+  routing rests on.
+
+## For this KB
+
+This KB is an instance, and the first source was not describing it. Every
+page opens with frontmatter an agent reads before the body, `index.md` is one
+line per page and is read first on every query, wikilinks and `related:` are
+the graph, and the MCP server's `search_kb` / `read_page` / `get_index` split
+is the tools half. `index.md` and `log.md` are never counted as `related:`;
+anything that walks wikilinks here, `/connect` above all, should skip them.

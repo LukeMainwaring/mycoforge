@@ -1,10 +1,12 @@
 ---
 type: concept
+summary: Most harness structure patched a weakness in an older model, so the upkeep job is removing it each generation. One vendor article on its own models; the cost figures come from a benchmark its authors call a toy.
+answers:
+  - Which harness habits now cost more than they return on current models?
+  - What structure should stay in a harness as models improve?
+  - What happens when an agent is shown a budget too small for its task?
 created: 2026-12-10
-updated: 2026-12-10
-sources:
-  - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
-  - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
+updated: 2026-12-30
 raw:
   - raw/articles/2026-12-08 Unhobbling Agent Harnesses (Anthropic).md
   - raw/articles/2026-12-08 Our PRs Doubled Every 45 Days (Anthropic).md
@@ -18,38 +20,62 @@ related:
   - "[[Unattended Agent State]]"
   - "[[Lance Martin]]"
   - "[[Tiered Autonomy]]"
-confidence: medium
 tags: [ai-native, agents, harness]
 ---
 
 # Harness Calibration
 
-A harness is the prompts, tools, sub-agents and limits wrapped around a model.
-[[Lance Martin]]'s argument in
-[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]: most of that structure
-was added to patch a weakness in some earlier model, and the right amount
-moves with each generation, so the maintenance job is "removing structure
-that is no longer helpful". It is [[Build for Rebuilding]] applied to the
-harness, where the rebuild is mostly deletion.
+## Answer
+
+A harness is the prompts, tools, sub-agents and limits wrapped around a
+model. [[Lance Martin]]'s argument: most of that structure was added to patch
+a weakness in some earlier model, the right amount moves with each
+generation, and the upkeep job is mostly deletion. On current models,
+re-check instructions, per-step reviewers, forced delegation and emphasis
+words raised cost 11% to 89% with no accuracy gain; narrow tools cap what a
+capable model can do; a visible budget that is too small makes the agent
+stop early. What stays is the enforced kind: checks on finished work, hard
+limits, required approvals, and narrow tools that guard a boundary. It is
+one vendor on its own models, and the numbers come from a toy benchmark
+with accuracy near its ceiling.
+
+## Claims
 
 > [!claim] Harness structure fitted to one model generation over-constrains the next, and removing it costs nothing measurable
 > confidence: medium · status: supported
-> evidence: better self-checking and longer task horizons have "turned
-> yesterday’s best practices into today’s anti-patterns." For the Claude 5
-> generation, Claude Code removed over 80% of its system prompt, "including
-> many fixed rules, with no measurable loss on coding evaluations. The change
-> moved judgment from the prompt to Claude." A first Fermat's Last Theorem
-> formalization needed a platform that organized how agents split and tracked
-> work; a later run replaced it with git and a SQL database, an early Fable
-> 5.2 chose how to coordinate, and "the team finished faster and used
-> one-third of the output tokens" —
-> [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. The vendor on its own
-> models and harness; the evaluations are not shown, and the later proof run
-> started from parts of the earlier proof, so the two runs are not a clean
-> comparison. Medium because Spawn reports the same thing from outside
-> ([[Build for Rebuilding]]).
+> basis: the vendor on its own models and harness; the evaluations are not shown, and the later proof run started from parts of the earlier proof, so the two runs are not a clean comparison. Medium because Spawn reports the same thing from outside ([[Build for Rebuilding]]).
+> evidence:
+> - "turned yesterday’s best practices into today’s anti-patterns" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Patching a gap that Claude no longer has
+> - "many fixed rules, with no measurable loss on coding evaluations. The change moved judgment from the prompt to Claude." — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Fixed process guidance (Claude Code removed over 80% of its system prompt for the Claude 5 generation)
+> - "the team finished faster and used one-third of the output tokens" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Fixed process guidance (a second Fermat's Last Theorem formalization: git and a SQL database in place of a coordination platform, with an early Fable 5.2 choosing how to coordinate)
 
-## The anti-patterns
+> [!claim] On current models, re-check instructions, per-step reviewers, forced delegation and emphasis words add cost without adding accuracy
+> confidence: low · status: supported
+> basis: a support-desk benchmark with Claude Opus 5.5 that the authors call a toy, with the patterns planted by them. Baseline accuracy was near its ceiling, so the test could show cost but not a case where the extra check helps.
+> evidence:
+> - "without any gain in performance" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Verification rituals (a rule to look an order up again after any refund or escalation: cost up about 23%)
+> - "didn’t improve accuracy" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Redundant review steps (a reviewer model on every tool call: cost per ticket up about 89%)
+> - "raised cost per ticket by \~55%" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Mis-calibrated sub-agents (a mandate to send fact-finding to a specialist, against offering the same specialist)
+> - "raising cost about 11%" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Boosters ("be extra careful on every ticket")
+> - "We planted these patterns ourselves, so treat this as illustrative." — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Applying this guidance (the matching audit on eight planted patterns cut cost per ticket about 23% while accuracy moved from 99.1% to 99.9%)
+
+> [!claim] A capable model does more with a general tool it understands than with a narrow tool built for one action
+> confidence: low · status: supported
+> basis: one run, described by the vendor; no comparison against the same team with a messaging tool.
+> evidence:
+> - "a narrow tool can become a ceiling because its author decides in advance what it can do" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Narrow tools
+> - "36,612 writes and 311,734 reads" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Fixed process guidance (a 1,000-agent team over 30 hours on a shared SQL database it was not told how to use; the lead agent set up tables for announcements, assignments, notes, subtasks and finished work)
+
+> [!claim] An agent shown a budget too small for the task stops early, even when nothing enforces the budget
+> confidence: low · status: supported
+> basis: same toy benchmark, 18 shifts, one model.
+> evidence:
+> - "Nothing enforced the limit, but as the countdown ran low, Claude stopped and wrote hand-off notes that nothing picked up" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Undersized token budgets
+> - "37 of 90 late-shift tickets resolved (41%), against 90 of 90 with the same countdown from 40,000" — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] @ §Undersized token budgets (a 6,000-token countdown for a shift of 12 tickets)
+
+## Detail
+
+### The anti-patterns
 
 Three groups, each with the weakness it once patched:
 
@@ -64,21 +90,6 @@ Three groups, each with the weakness it once patched:
 | Hidden or undersized budgets | (limits on output and time) | the agent stops early or misjudges how long it has |
 | Boosters (IMPORTANT, MUST) | weak instruction following | "be extra careful" raised cost about 11% |
 
-> [!claim] On current models, re-check instructions, per-step reviewers, forced delegation and emphasis words add cost without adding accuracy
-> confidence: low · status: supported
-> evidence: on a support-desk benchmark with Claude Opus 5.5: a rule to look
-> an order up again after any refund or escalation, cost up about 23%
-> "without any gain in performance"; a reviewer model on every tool call, cost
-> per ticket up about 89%, and it "didn’t improve accuracy"; a mandate to send
-> fact-finding to a specialist, up about 55% over offering the same
-> specialist; "be extra careful on every ticket", up about 11%. Running the
-> matching audit on eight planted patterns cut cost per ticket about 23%
-> while accuracy moved from 99.1% to 99.9% —
-> [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. Low: the authors call
-> the benchmark a toy and add "We planted these patterns ourselves, so treat
-> this as illustrative." Baseline accuracy was near its ceiling, so the test
-> could show cost but not a case where the extra check helps.
-
 The example of a fixed rule going wrong is small: the old Claude Code prompt
 said to avoid comments by default, which is wrong in a codebase full of
 docstrings; its replacement says to match the surrounding code's "comment
@@ -92,34 +103,14 @@ description of the product and its risks handed to a model
 ([[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]], detail in
 [[Tiered Autonomy]]).
 
-## General tools
-
-> [!claim] A capable model does more with a general tool it understands than with a narrow tool built for one action
-> confidence: low · status: supported
-> evidence: "a narrow tool can become a ceiling because its author decides in
-> advance what it can do." In the Fermat run agents got a shared SQL database
-> in place of a messaging tool and were not told how to use it; the lead agent
-> set up tables for announcements, assignments, notes, subtasks and finished
-> work, and a 1,000-agent team made 36,612 writes and 311,734 reads over 30
-> hours — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. One run,
-> described by the vendor; no comparison against the same team with a
-> messaging tool.
+### General tools
 
 The source keeps an exception: "Keep narrow tools that enforce a boundary or
 that testing shows are useful." What the database run means for coordination
 is on [[Stigmergic Coordination]]; the sub-agent findings are on
 [[Agent Fleets, Not Teammates]].
 
-## Limits the agent can see
-
-> [!claim] An agent shown a budget too small for the task stops early, even when nothing enforces the budget
-> confidence: low · status: supported
-> evidence: given a 6,000-token countdown for a shift of 12 tickets, "Nothing
-> enforced the limit, but as the countdown ran low, Claude stopped and wrote
-> hand-off notes that nothing picked up": 37 of 90 late-shift tickets
-> resolved (41%), against 90 of 90 with the same countdown from 40,000
-> tokens — [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. Same toy
-> benchmark, 18 shifts, one model.
+### Limits the agent can see
 
 The other half is the limit the agent cannot see: without a clock against a
 timeout it "may start work it can’t finish before the timeout, or stop when
@@ -128,7 +119,7 @@ limits and say whether to finish fast or use what is available. Budgets sized
 for an older model run short on a newer one because thinking is now always
 on ([[Token Efficiency]]).
 
-## What stays
+### What stays
 
 The guidance removes advisory structure and keeps the enforced kind
 ([[Advisory and Deterministic Controls]]): checks on finished work "against
@@ -148,7 +139,32 @@ security, login, credentials and compliance paths kept theirs
 For unattended runs the source adds one piece of structure: a tool for the
 agent to report problems with its task or environment ([[Unattended Agent State]]).
 
-## Relation to this KB
+## Limits
+
+- One vendor article about its own models and harness; no independent
+  replication is in `raw/`.
+- The cost figures are from a benchmark the authors call a toy, with accuracy
+  at 99%, so it cannot show a case where an extra check pays.
+- The evaluations behind the 80% system-prompt cut are not shown.
+
+## Connections
+
+- [[Build for Rebuilding]]: the same idea applied to the harness, where the
+  rebuild is mostly deletion.
+- [[Advisory and Deterministic Controls]]: the guidance removes advisory
+  structure and keeps the enforced kind.
+- [[Fix the Principle, Not the Example]]: a fixed rule replaced by a
+  principle the model applies to the case.
+- [[Tiered Autonomy]]: Anthropic's review classifier, where a description of
+  the product and its risks beat a decision tree.
+- [[Stigmergic Coordination]] and [[Agent Fleets, Not Teammates]]: what the
+  database run and the sub-agent findings mean for coordination.
+- [[Unattended Agent State]]: the one piece of structure the source adds for
+  unattended runs.
+- [[Token Efficiency]]: budgets sized for an older model run short now that
+  thinking is always on.
+
+## For this KB
 
 This KB's harness is `AGENTS.md`, the skills and `kb.toml`. `AGENTS.md`
 prescribes numbered steps for Ingest and Lint; by the source's test those
