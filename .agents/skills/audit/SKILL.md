@@ -24,8 +24,8 @@ the user reviews and commits it.
    python3 scripts/audit.py
    ```
 
-   Keep the output exactly as printed. A part that failed to run (the
-   vendored check needs the network) stays in the report with its error.
+   Keep the output exactly as printed. A part that failed to run
+   stays in the report with its error.
 <!-- sf:begin(insight) -->
 2. **Stage fresh sources**, unless the argument is `quick`. Follow
    [`/scout`](../scout/SKILL.md) steps 1–4, and stop once the run section is
@@ -58,7 +58,6 @@ Your move:
 The moves, one per part that found something:
 
 - lint errors or warnings: run Lint.
-- `Changed since pin` or `New upstream skills`: run `/sync-skills`.
 - a part that failed, crashed, or printed `incomplete`: name it and its error; the user decides whether to rerun.
 - stale architecture pages or new entries: run `/architecture-guide`; a stale diagram alone: `/architecture-guide render <topic>`. <!-- sf:keep-if(architecture) -->
 - new scout candidates: list each as a clickable link; the user marks rows `approved` or `rejected` in `staging/scout.md`, and the next `/scout` captures approved rows. Name each unreachable entry. <!-- sf:keep-if(insight) -->

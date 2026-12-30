@@ -2,7 +2,7 @@
 type: architecture
 kind: machinery
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-29
 commit: 0ed9182
 watches:
   - scripts/lint.py
@@ -84,7 +84,7 @@ A question starts at `index.md`, one line per page, so the agent routes to the f
 
 `scripts/lint.py` is the deterministic half: every page indexed exactly once, every wikilink resolving, every `raw:` path existing, every claim callout well-formed with a status from the vocabulary in `kb.toml`, raw dates consistent, orphans and recurring unpaged terms flagged. The judgment half is the lint workflow's second step, which the script cannot do: contradictions between pages, claims a newer source supersedes, inference stated as fact, missing cross-references. Both end in a `lint |` log entry. Decisions close the loop on the rules themselves: a schema implication becomes a proposed ADR under `decisions/`, and an accepted one changes `AGENTS.md` or the tooling on a branch with review ([[Advisory and Deterministic Controls]] is the same split, seen from the sources).
 
-`/audit` puts the checks in one report and fixes nothing. `scripts/audit.py` prints the numbers (lint output, drift in the vendored skills, architecture pages stale against their `commit:`, the scout ledger's open and approved rows), the skill pastes them verbatim, and each finding ends in the workflow that fixes it, which you start. Its one write is the run section `/scout` appends to `staging/scout.md`; `quick` skips that search. It runs when you type it: putting it on a timer, with a channel to post to, is a decision still to make.
+`/audit` puts the checks in one report and fixes nothing. `scripts/audit.py` prints the numbers (lint output, architecture pages stale against their `commit:`, the scout ledger's open and approved rows), the skill pastes them verbatim, and each finding ends in the workflow that fixes it, which you start. Its one write is the run section `/scout` appends to `staging/scout.md`; `quick` skips that search. It runs when you type it: putting it on a timer, with a channel to post to, is a decision still to make.
 
 ## Why it's built this way
 
