@@ -17,6 +17,11 @@ EXCLUDES=(
   --exclude BUILD_SPEC.md --exclude .archify
 )
 
+# Pinned so a new Ruff release can't fail unchanged code; bump it on purpose.
+# py311 is the floor (tomllib). Without a target, Ruff assumes an older Python
+# and sorts tomllib as a third-party import.
+RUFF_VERSION=0.16.9
+
 fail=0
 
 # Post-prune consistency the linter can't see:
@@ -97,7 +102,7 @@ run_case() {
     echo "  ❌ ${name}: config consistency FAILED"; case_fail=1
   fi
 
-  if ! (cd "$tmp" && uvx ruff check --quiet scripts .template $([ -d mcp ] && echo mcp)); then
+  if ! (cd "$tmp" && uvx "ruff@$RUFF_VERSION" check --target-version py311 --quiet scripts .template $([ -d mcp ] && echo mcp)); then
     echo "  ❌ ${name}: ruff FAILED"; case_fail=1
   fi
   # Test the MCP server against its locked deps (server.py.lock), not a fresh resolve.
