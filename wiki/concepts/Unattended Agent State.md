@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-10-08 Building Effective Agent Automations (Anthropic)]]"
   - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
@@ -101,7 +101,7 @@ records what the brain *believes* and when it came to believe it; this one
 records what the agent *told the reader* and when. Both key on a stable id
 the source supplies and both are the working memory the next run reads
 first. The scout ledger is the second kind: runs append, status cells change
-in place, and the skill treats it as "the only memory between runs."
+in place, and the skill treats it as the only memory between runs.
 
 ## Verify, then confirm, then record
 

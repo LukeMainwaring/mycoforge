@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-07-23
+updated: 2026-12-30
 sources:
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
 raw:
@@ -43,8 +43,8 @@ AI-specific failure modes:
 
 Two through-lines:
 
-- **Evidence gates building at every stage.** Idea-stage prototypes are
-  "pressure-testing props for conversations", not validation; MVP metrics
+- **Evidence gates building at every stage.** An Idea-stage prototype is "a
+  useful pressure-testing prop for conversations", not validation; MVP metrics
   frameworks are defined *before* launch; the Sean Ellis test and the
   effort test gate the move to Launch. The stage machinery exists to keep
   sense-making ahead of building — the founder-level [[Verification Bottleneck]].

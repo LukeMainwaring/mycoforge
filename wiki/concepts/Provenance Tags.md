@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-10-23
+updated: 2026-12-30
 sources:
   - "[[2026-10-22 ar9av obsidian-wiki (repo)]]"
   - "[[2026-10-22 langchain-ai openwiki (repo)]]"
@@ -57,8 +57,8 @@ equivalent to `^[inferred]` is `status: speculative`, which in practice only
 `/connect` has used (0 of 48 callouts at the time of writing), and the nearest
 equivalent to `^[ambiguous]` is an evidence line that says the source is
 unclear. Prose outside callouts carries no origin mark here, and lint checks
-callout shape only ([[ADR-010 Lint the Claim Contract]]: "does not try to
-find contestable prose that should have been a claim").
+callout shape only; [[ADR-010 Lint the Claim Contract]] says it does not look
+for contestable prose that should have been a claim.
 
 > [!claim] obsidian-wiki marks the origin of every claim and lints pages for drift into speculation
 > confidence: medium · status: supported
@@ -82,10 +82,10 @@ find contestable prose that should have been a claim").
 > confidence: medium · status: speculative
 > evidence: the KB's own reasoning, checked by two independent reviews
 > (`staging/schema-review-obsidian-wiki-*.md`, in git history at `0ddc41b`) that sampled three pages and
-> found one to three such sentences each, e.g. "strictly worse than RAG" in
-> [[Why LLM Wikis Beat RAG]]. Confirm: a source that measures tag coverage
-> against an audit. Refute: obsidian-wiki's `docs/` describing a drift check
-> that does not depend on the agent's own marks.
+> found one to three such sentences each, e.g. that a lapsed wiki is strictly
+> worse than RAG, in [[Why LLM Wikis Beat RAG]]. Confirm: a source that measures
+> tag coverage against an audit. Refute: obsidian-wiki's `docs/` describing a
+> drift check that does not depend on the agent's own marks.
 
 ## What transfers
 

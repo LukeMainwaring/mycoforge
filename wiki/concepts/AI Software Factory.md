@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-14
+updated: 2026-12-30
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
@@ -51,17 +51,19 @@ test-driven development.
 > confidence: low · status: supported
 > evidence: "Some companies have already pushed this to the point where the repos
 > contain no hand-written code, just specs and test harnesses" — cited example:
-> StrongDM's AI team, where "specs and scenario-based validations drive agents to
-> write, test, and iterate on code until it meets a probabilistic satisfaction
-> threshold" — [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
+> StrongDM's AI team, where specs and "scenario-based validations drive agents
+> to write, test, and iterate on code until it meets a probabilistic
+> satisfaction threshold" —
+> [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
 > Marked low: secondhand, no counts, and generalizability beyond greenfield
 > internal systems is untested.
 
 > [!claim] Factory-equipped individuals reach order-of-magnitude productivity gains
 > confidence: medium · status: supported
 > evidence: "teams that do this cut their engineering sprint time in half and get
-> close to 10x more done"; the "1000x engineer" (attribution: Steve Yegge) as one
-> engineer "surrounded by a system of agents" — [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
+> close to 10x more done"; the "1000x engineer" (attribution: Steve Yegge) as
+> "surrounding a single engineer with a system of agents" —
+> [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
 > Anecdotal multipliers from a VC talk, no methodology given. Raised to
 > medium on [[2026-08-20 The Claude Code Guide For Startups]], whose
 > subtitle is "ship like teams 10x their size": Commure reports one engineer

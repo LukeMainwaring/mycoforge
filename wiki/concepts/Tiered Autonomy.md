@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-12-14
+updated: 2026-12-30
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
@@ -114,9 +114,9 @@ no human review and keeps people on named risk classes.
   per repository: yes/no signals on eight pillars add up to a level, and
   Level 3 is "the minimum bar for production-grade autonomous operation"
   ([[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]],
-  detail in [[Agent Readiness]]). It is the playbook's "as the guardrails
-  mature" given a threshold, by a vendor that shows no data for where the
-  threshold sits.
+  detail in [[Agent Readiness]]). It is the playbook's "as the guardrails from
+  the later plays mature" given a threshold, by a vendor that shows no data for
+  where the threshold sits.
 
 ## By risk class, tuned on outcomes
 
@@ -227,7 +227,7 @@ time-to-complete". Compare the written invariants in
 Lieberman's feature 22 keeps "human touch and judgment at the first and final
 mile of most processes." The host agrees "wholeheartedly" with the two ends
 and is explicit that the middle is unsolved: "what I'm less sure is where
-we'll find the right intervention points for humans in the middle of
+we'll find the right intervention points are for humans in the middle of
 processes… I don't think that we know exactly the right patterns"
 ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]). The
 playbook's answer for the SDLC is the gates (ask-hooks at deploy, never in the

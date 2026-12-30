@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-02
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
@@ -58,8 +58,8 @@ each own a task end to end, so Spawn "killed PRs" earlier in 2026.
 Dropping the pre-merge gate moves verification after merge; it does not
 remove it ([[Verification Bottleneck]]):
 
-- **Converge on a clock, not per change.** Changes may land "not quite
-  right"; everything must be in line once an hour. Janitor agents clean up
+- **Converge on a clock, not per change.** Spawn lets in changes that "aren't
+  quite right"; everything must be in line once an hour. Janitor agents clean up
   the disorder in between.
 - **Fix forward.** When something breaks, an agent is created on the spot to
   fix it with a new change on top, rather than undoing and redoing the

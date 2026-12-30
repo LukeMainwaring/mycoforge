@@ -1,7 +1,7 @@
 ---
 type: synthesis
 created: 2026-07-10
-updated: 2026-10-23
+updated: 2026-12-30
 sources:
   - "[[2026-04-04 LLM Wiki (Karpathy)]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -40,8 +40,8 @@ why that trade wins for a personal, curated corpus.
 > have already been flagged" — [[2026-04-04 LLM Wiki (Karpathy)]]. A question
 > spanning five sources costs RAG a five-way synthesis per query; the wiki paid
 > that cost once, at ingest. Independently corroborated at organizational scale:
-> "you cannot pump in 100,000 hours worth of recordings into a context window…
-> synthesize it into the important parts, and give the AI breadcrumbs" —
+> "you cannot pump in 100,000 hours worth of recordings into context window…
+> synthesize it into the important parts, and then give the AI breadcrumbs" —
 > [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]];
 > YC's regenerated, monthly-refreshed user manual (see
 > [[Organizational Legibility]]) is this pattern running live.
@@ -99,8 +99,8 @@ why that trade wins for a personal, curated corpus.
 > A vendor building for the maintenance cost directly: OpenWiki rechecks
 > "every persisted evidence version, before even deciding whether the
 > repository is a no-op", reopens a page only for changed source or a stale
-> claim, and a clean scheduled run "skips model work and leaves the wiki
-> content untouched" — [[2026-10-22 langchain-ai openwiki (repo)]]. The design
+> claim, and a clean scheduled run "skips model work and leaves wiki content
+> untouched" — [[2026-10-22 langchain-ai openwiki (repo)]]. The design
 > spends the model on what changed and nothing else, which is the
 > maintenance economics made mechanical; README description, no cost figures.
 

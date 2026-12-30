@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
@@ -111,8 +111,8 @@ the deterministic layer as the host reads it, and the reason it is worth
 building first: a permission enforced below the model is decided once.
 Feature 26 is its organizational twin: governance "so frequently seen as a
 blocker of innovation" is treated instead as "a transformation partner… a way
-to unlock innovation," which "is only going to work if you have legal, HR,
-and IT work in lockstep with the owners of the AI agenda, helping to design
+to unlock innovation," which is "only going to work if you have legal, HR, and
+IT work in [lockstep] with the owners of the AI agenda, helping to design
 the enabling policies." The host calls this "a key hallmark of truly great AI
 native organizations versus those that are still kind of bolting AI on."
 Consultant prescription; the playbook's managed-settings owner (the platform

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-30
 sources:
   - "[[2026-09-21 Software Factory - An Autonomy Maturity Model for the Enterprise (Factory)]]"
 raw:
@@ -86,7 +86,7 @@ a more modest reading than Spawn's account of its own hourly unreviewed
 ships ([[Stigmergic Coordination]]).
 
 Its outcome figures (7× faster feature delivery, −96.1% migration time,
-72% of merged work with no human touch) are labeled only "measured across
+72% of merged work with no human touch) are labeled only "Outcomes from
 enterprise deployments", with no method or sample, so nothing here rests on
 them.
 

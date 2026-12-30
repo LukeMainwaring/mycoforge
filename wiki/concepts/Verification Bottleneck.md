@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -96,11 +96,12 @@ of the [[AI Software Factory]]: humans judge output rather than produce it.
 > missed", so scans run on a schedule and coverage is dated from the last
 > run — [[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]].
 > Non-Anthropic corroboration as prescription: [[Alex Lieberman]]'s feature
-> 23, "make eval core infrastructure… whenever new models arrive, use a
+> 23, "making eval core infrastructure… whenever new models arrive, use a
 > standing apparatus to test their cost and performance against the
 > company's core processes." The host generalizes: "everyone is now in the
-> eval business… you have to build in evaluation against some standard or
-> else the loops don't work" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
+> eval business… you have to basically build in evaluation against some standard
+> or else the loops don't work" —
+> [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
 > The cost half of that apparatus is [[Token Efficiency]].
 > Practitioner case for the generation dependence: Spawn's way of working
 > stayed flat for two years and only started once a model held up over long
@@ -301,8 +302,8 @@ bottleneck itself.
 > [[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]. The vendor's own
 > eval of its own product, not published. The 80% is how many known-bad
 > changes it catches; the source gives no figure for how often it flags a
-> good one. This is the playbook's "every production incident added as a
-> permanent case" done at scale.
+> good one. This is the playbook's rule of adding every production incident as a
+> permanent case, done at scale.
 
 > [!claim] Anthropic's revert rate fell by about two thirds while merged changes rose more than sevenfold and most stopped needing a second human
 > confidence: medium · status: supported
@@ -355,7 +356,7 @@ enterprise, and adds two more (detail in [[AI-Native SDLC]]):
   so "the evidence comes from the toolchain." Bug fixes start from a
   committed failing test the agent may not edit.
 - **A verifier subagent** runs the final check in a fresh context window
-  "so the verdict is not colored by the assumptions that produced the code."
+  so "the verdict is not colored by the assumptions that produced the code."
 
 The playbook's own measure of the bottleneck is review time per PR, which
 "should fall once the tests catch what reviewers used to catch." How far the

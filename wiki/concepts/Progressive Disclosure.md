@@ -1,15 +1,17 @@
 ---
 type: concept
 created: 2026-09-06
-updated: 2026-10-23
+updated: 2026-12-30
 sources:
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
+  - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-10-22 ar9av obsidian-wiki (repo)]]"
   - "[[2026-10-22 langchain-ai openwiki (repo)]]"
 raw:
   - raw/podcasts/2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today.md
   - raw/papers/2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution.md
+  - raw/articles/2026-08-21 The AI-Native SDLC Playbook (Anthropic).md
   - raw/articles/2026-10-22 ar9av obsidian-wiki (repo).md
   - raw/articles/2026-10-22 langchain-ai openwiki (repo).md
 related:
@@ -44,8 +46,9 @@ working" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company
 > The host singles this out as the one feature on the list granular enough to
 > "actually do things differently." Same reasoning as the under-a-page rule
 > for `CLAUDE.md` in the [[AI-Native SDLC]] playbook ("anything stale is
-> taking up context for no benefit"), from the loading side rather than the
-> writing side. Prescription, no cases.
+> taking up context for no benefit" —
+> [[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]), from the loading side
+> rather than the writing side. Prescription, no cases.
 > First non-practitioner source: WikiSkill's maintainer prompt requires each
 > `index.md` entry to give "PROBLEM + ROOT CAUSE + FIX in one or two
 > sentence[s]… specific enough that an agent can judge relevance without
@@ -102,13 +105,26 @@ first and never counted as `related:`. Anything that walks wikilinks here,
 `/connect` above all, should skip them, and the MCP server's `get_index`
 exists so a reader never has to.
 
-## The payoff, measured once
+## The payoff, counted in calls and not in cost
 
-[[Skill Evolution]] gives the first number. Because WikiSkill's proposer
-reads the index first and opens pages and traces only as needed, its
-optimizer cost per iteration is one maintainer call plus 10–20 ReAct turns,
-independent of how many training traces exist; the three baselines it beats
-all scale linearly with the training set because they read every trace or
-every minibatch ([[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]). That is the [[Token Efficiency]] argument for
-metadata-first reading with a cost model attached, though at wiki sizes of
-4–10 pages.
+[[Skill Evolution]] gives the first number, and it is a count of optimizer
+model calls, not of tokens or money. WikiSkill's proposer reads the index first
+and opens pages and traces only as needed. Each iteration takes one maintainer
+call plus roughly 10–20 ReAct turns of one call each
+([[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]], Table 7 and Appendix D.2).
+
+- **What is flat:** the number of optimizer calls per iteration, as the number
+  of training tasks grows.
+- **Under what condition:** full-batch mode, where the batch is the whole
+  training set, as in all the paper's experiments. With a fixed smaller batch
+  the count is (1 + ReAct turns) × tasks ÷ batch size, which grows linearly.
+- **What is not claimed:** flat cost. The authors say the "constant call
+  complexity may incur higher inference cost on some datasets". The count also
+  leaves out running the agent on every training task.
+
+The three baselines it beats scale linearly with the training set: Trace2Skill
+makes a call for every trace whatever the batch size, while EvoSkill and
+SkillOpt make calls for every minibatch, the setting where they perform best.
+So this supports the [[Token Efficiency]] argument for metadata-first reading
+only in part: on-demand reading keeps the number of calls from growing with the
+pile, at wiki sizes of 4–10 pages, and the cost per call is not reported.

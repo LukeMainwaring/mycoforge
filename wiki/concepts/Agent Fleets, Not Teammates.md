@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-11-17
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
@@ -106,7 +106,7 @@ team member" (filed on [[Verification Bottleneck]]).
 > evidence: an inference that neither source states. Premises: this KB
 > records Spawn as run by a persistent agent fleet
 > ([[Stigmergic Coordination]]), and the same host's takeaway on Spawn was
-> to "give agents ongoing responsibility" —
+> "giving agents ongoing responsibility" —
 > [[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]];
 > this episode says what persists is "a persistent bundle of context" —
 > [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently]].

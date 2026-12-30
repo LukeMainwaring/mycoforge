@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-02
+updated: 2026-12-30
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -44,14 +44,16 @@ artifact the intelligence layer can learn from. The precondition for every
 > [!claim] If it wasn't recorded, it didn't happen — to the AI
 > confidence: high · status: supported
 > evidence: "if it is recorded, it happened to the AI. If it did not get
-> recorded, it did not happen to your intelligence" — [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
+> recorded… it did not happen to your intelligence" —
+> [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
 > Practices from both talks: AI note-takers in every meeting, minimize DMs and
 > email (they're illegible silos), record office hours and sales calls, pipe
 > everything into one queryable store. Restated by [[Alex Lieberman]] as
 > feature 25, "record everything worth learning from, because what the
 > organization does not capture cannot be turned into AI enabled work," and
-> as feature 1, blueprint every process, because the nuances and edge cases
-> "live locked inside people's heads" and reach agents only if written down
+> as feature 1, blueprint every process, because much of that information,
+> nuances and edge cases included, "right now lives locked inside people's
+> heads" and reaches agents only if written down
 > — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]. First non-YC, non-Anthropic source for the claim.
 
 > [!claim] A process map is context for redesign, not a template the agent should follow
@@ -59,8 +61,8 @@ artifact the intelligence layer can learn from. The precondition for every
 > evidence: the host's caveat on blueprinting: "the assumption is that agents
 > are going to do things the same way that humans do. I think that that's
 > very unlikely to be true… artificially constraining agents to do things
-> along the pattern of an old workflow is in many cases the wrong approach,
-> as opposed to giving them the goal and articulating the guardrails of what
+> along the pattern of an old workflow is in many cases the wrong approach…
+> giving them the goal [and] articulating the guardrails of what
 > they can and can't do and letting them figure it out from there" —
 > [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]. Single commentator's opinion, but it names a failure mode
 > the record-everything sources don't: mapping the old way and then
@@ -87,8 +89,9 @@ human feedback attaches to something specific, not to a vague sense that
 something is off" ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]), which is
 also what makes [[Fix the Principle, Not the Example]] possible.
 
-The strict form of "if it wasn't recorded, it didn't happen" is gbrain's
-[[Belief Ledger]] ([[2026-10-15 gbrain Belief Ledger Design (Garry Tan)]]):
+The strict form of the rule that what was not recorded did not happen is
+gbrain's [[Belief Ledger]]
+([[2026-10-15 gbrain Belief Ledger Design (Garry Tan)]]):
 the brain certifies its own history only for the interval it was
 instrumented, refuses questions about earlier times with a coded
 `coverage_from` rather than reconstructing an answer from file history, and
@@ -101,9 +104,10 @@ gains "as built" sections naming every deviation from the design.
 
 > [!claim] Raw recordings must be synthesized down — context windows can't hold an org's history
 > confidence: high · status: supported
-> evidence: "you cannot pump in 100,000 hours worth of recordings into a context
-> window… aggregate it down, synthesize it into the important parts, and give the
-> AI breadcrumbs" — [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
+> evidence: "you cannot pump in 100,000 hours worth of recordings into context
+> window… aggregate it down, synthesize it into the important parts, and then
+> give the AI breadcrumbs" —
+> [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
 > This is compile-at-ingest at organizational scale — the same argument as
 > [[Why LLM Wikis Beat RAG]], arrived at independently.
 
@@ -155,9 +159,9 @@ work cites, without a judge, since nothing here queues on the user.
 From ~2,000 hours of recorded office hours, YC regenerated its 5–10-year-old
 user manual in a weekend: diarize, categorize (fundraising, hiring, co-founder
 disputes…), rewrite — yielding a 150-page manual that can now be refreshed
-monthly, each new piece of partner advice "compared with the existing manual and
-either incorporated or thrown away." Structurally, that *is* this KB's
-[[Ingest Workflow]]: new source → integrate into persistent pages → keep
+monthly, each new piece of partner advice "compared with the existing user
+manual and either incorporated or thrown away." Structurally, that *is* this
+KB's [[Ingest Workflow]]: new source → integrate into persistent pages → keep
 current. The regenerated manual then becomes agent context — "the combined
 wisdom of 16 YC partners in one."
 

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-17
+updated: 2026-12-30
 sources:
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -44,9 +44,10 @@ where the intelligence makes contact with reality.
 
 > [!claim] Business context and skills are the durable asset; software on top is ephemeral
 > confidence: medium · status: supported
-> evidence: "very preciously store all the data… treat the software as ephemeral.
-> The models get smarter in a month or two — throw the software away, give it
-> your original set of instructions, and regenerate it" — [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
+> evidence: "very preciously store all the data… the software as ephemeral…
+> models get smarter in a month or two. Throw the software away. Give it your
+> original set of instructions and regenerate the software" —
+> [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
 > Internal dashboards and workflow tools become on-demand, one-shot,
 > regenerable; the instructions that produce them are what you keep. See
 > [[AI Software Factory]] for the same inversion applied to product code.
@@ -86,7 +87,7 @@ is what keeps AI a force multiplier instead of a source of entropy."
 > confidence: low · status: contested
 > evidence: [[Alex Lieberman]]'s feature 3, which commenters called
 > load-bearing for the rest of his list: "build one intelligence layer to
-> aggregate structured and unstructured data, documents, and business logic
+> aggregate structure[d] and unstructured data, documents, and business logic
 > into a single source of truth that is queryable and that agentic work can
 > be built on top of." The host's dissent: "I kind of like the metaphor of a
 > mesh or lattice rather than a single layer… sources of truth that can
@@ -95,9 +96,9 @@ is what keeps AI a force multiplier instead of a source of entropy."
 > sources of truth" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
 > Both agree on the substance (organizing context for agents is "a major
 > discipline"); the disagreement is topology at scale. The
-> [[AI-Native SDLC]] playbook's "for every artifact, name one source of
-> truth" with linkage as the minimum bar is the mesh position stated as
-> policy. Two opinions, no cases; low.
+> [[AI-Native SDLC]] playbook's "for every artifact the process produces, name
+> one system as the source of truth" with linkage as the minimum bar is the mesh
+> position stated as policy. Two opinions, no cases; low.
 
 Lieberman's feature 5 restates the durable-asset claim above as a mindset,
 **context as code**: keep architecture documents and conventions updated and
@@ -106,7 +107,7 @@ context "not just as the background info that is required, but as the actual
 foundations upon which agents are building." Feature 7 is the distribution
 half: "organizations will distribute skills, not just prompts," a skills
 distribution system that manages agent behavior org-wide, which the host
-reads as "the discipline of agent management coming to the fore." Both are
+reads as "the discipline of agent management coming to the [fore]." Both are
 the enterprise skills play below, said by a non-Anthropic source. The brain
 also has to be *shaped* for agents, not just filled: metadata at the top of
 every file so an agent loads only what it needs ([[Progressive Disclosure]],
@@ -146,9 +147,9 @@ updates when it finds something broken. Its tolerance rule: "it is ok to live
 with slightly outdated context files as long as the agent can quickly verify
 and course correct." Translucent runs an internal marketplace of agents
 organized by role; Anthropic keeps Claude Tag's standing on-call instructions
-as skills in a repo "so multiple teammates can iterate on them." All of these
-are the shared-skills mechanism in [[Everyone Ships]], and the same substrate
-as this KB.
+as skills in a repo so that "multiple teammates can iterate on them." All of
+these are the shared-skills mechanism in [[Everyone Ships]], and the same
+substrate as this KB.
 
 The enterprise prescription in [[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]
 is the same substrate with owners attached. `CLAUDE.md` is what "used to
@@ -180,8 +181,8 @@ brain. Trust is a property of each write, and a low-trust write that would
 overwrite a high-trust belief is held for the owner rather than refused or
 applied. And the brain discloses its own coverage: a question about a time
 it was not recording gets a coded refusal, not a reconstruction. Blomfield's
-"software is ephemeral" holds here too, in a stricter form: the ledger is one
-of the few stores gbrain declares non-recomputable, and it gets a backup
+view of software as ephemeral holds here too, in a stricter form: the ledger is
+one of the few stores gbrain declares non-recomputable, and it gets a backup
 contract for that reason.
 
 ## Where humans still matter

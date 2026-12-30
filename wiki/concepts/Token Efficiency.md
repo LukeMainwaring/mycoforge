@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-06
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
@@ -37,7 +37,7 @@ thirty features are versions of it (features 4, 9, 11, 12 and 21 in
 
 > [!claim] Cost per successful task is the unit to optimize, and it is a property of the whole model architecture, not of a router
 > confidence: medium · status: supported
-> evidence: Lieberman: "use model routing to optimize cost per successful task
+> evidence: Lieberman: "using model routing to optimize cost per successful task
 > across the business." The host's qualification: routing "is part and parcel
 > of an overall model architecture that is designed to be adaptable and
 > flexible to different types of tasks… matching task difficulty to model
@@ -57,7 +57,7 @@ The mechanisms the source lists:
 - **Cost per accepted PR** as a key software metric (feature 9). The host's
   caveat: the metrics of agentic delivery are unsettled, but they will need
   "some sense of completeness as well as cost per completeness" to compare
-  model–harness combinations "in a more apples-to-apples kind of way." The
+  model–harness combinations "in a more [apples-to-apples] kind of way." The
   Claude Code team's metrics in [[Verification Bottleneck]] (PR cycle time,
   AI-assisted commits) measure throughput; this adds cost per unit of
   accepted output, the [[AI Software Factory]]'s cost line.
@@ -65,8 +65,8 @@ The mechanisms the source lists:
   and first-party data (feature 21). The host's limit: only for organizations
   that already have the capability; most will lean on the labs' own cost
   measures.
-- **Skills, not prompts** — a skills distribution system "improves token
-  efficiency by triggering consistent skills throughout the workflow"
+- **Skills, not prompts** — a skills distribution system is there to "improve
+  token efficiency by triggering consistent skills throughout the workflow"
   (feature 7; the mechanism lives in [[Company Brain]]).
 
 ## Skills as a substitute for scale
@@ -113,8 +113,11 @@ measurement rather than chosen up front. Two instruments did it:
 
 ## Tension with token maxing
 
-The YC talks say "burn tokens, not headcount" and run "an uncomfortably high
-API bill" ([[AI-Native Company]]); Lieberman's features push cost per task
+The YC talks say "burn tokens, not headcount"
+([[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]])
+and run "an uncomfortably high API bill"
+([[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]];
+see [[AI-Native Company]]); Lieberman's features push cost per task
 down. The two are compatible (spend a lot, waste little) and the sources
 are looking at different stages: the YC advice is for startups substituting
 tokens for hires, Lieberman's for incumbents running high-volume processes,
@@ -134,7 +137,8 @@ as above, at a larger number; one company's self-report.
 [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] prices structure a
 newer model no longer needs: on a toy benchmark, a per-step reviewer raised
 cost per ticket about 89%, forced delegation about 55%, a re-check rule
-about 23% and "be extra careful" about 11%, none with an accuracy gain. It
+about 23% and "be extra careful" about 11%. The source reports no accuracy gain
+for the reviewer and the re-check rule, and only cost for the other two. It
 also shows the unit failing from the other side: a visible token budget set
 too low cut late-shift tickets resolved to 41%, so the saving came out of
 the successes. Effort is set with the effort parameter, not with prompt
