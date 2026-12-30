@@ -166,7 +166,7 @@ Now your half. All of it must obey the schema in `AGENTS.md`:
    never append to, the template's own values in `[lint]`
    `concept_candidate_terms` (3–5 terms likely to recur in this domain),
    `intentional_forward_links` (pages the user already knows they want, or
-   empty) and, if media-capture was kept, `[snippet].glossary` (domain jargon
+   empty) and, if media-capture was kept, `[transcript.glossary]` (domain jargon
    ASR will get wrong, or empty).
 5. **README**: rewrite `README.md` for the instance — what this KB is about,
    the three layers, the workflows and skills that survived the prune, and how
@@ -180,9 +180,9 @@ or a `.gitkeep`.
 ## Phase 5 — Lint
 
 Run `python3 scripts/lint.py` and fix every error (a fresh KB should also have
-zero warnings). Run the tooling tests: `uvx --with pytest pytest -q scripts`, or
+zero warnings). Run the tooling tests: `uvx --with pytest pytest -q scripts .agents/skills`, or
 with `mcp/` kept,
-`uv export --script mcp/server.py --no-hashes --quiet > "$TMPDIR/mcp-reqs.txt" && uvx --with pytest --with-requirements "$TMPDIR/mcp-reqs.txt" pytest -q scripts`.
+`uv export --script mcp/server.py --no-hashes --quiet > "$TMPDIR/mcp-reqs.txt" && uvx --with pytest --with-requirements "$TMPDIR/mcp-reqs.txt" pytest -q scripts .agents/skills`.
 
 ## Phase 6 — Cleanup
 

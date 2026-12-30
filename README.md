@@ -68,7 +68,7 @@ knowledge base feeds them over MCP and outlives them.
 
 | Job | What does it |
 |---|---|
-| **Capture** sources into `raw/` | `/transcript`, `/snippet` (podcasts and video), `/research` (find sources for a question), `/scout` (standing watch for fresh ones) |
+| **Capture** sources into `raw/` | `/transcript` (podcasts and video, whole or one clip), `/research` (find sources for a question), `/scout` (standing watch for fresh ones) |
 | **Compound** them into the wiki | Ingest, Query, `/connect` (bridges between weakly-linked pages) |
 | **Keep it honest** | `scripts/lint.py`, `/audit` (one health report, never edits), claim callouts with a status, ADRs in `decisions/` |
 | **Explain it** | `/architecture-guide` keeps diagrams of the machinery and of the content current |
@@ -116,7 +116,7 @@ Six features can be cut; the wiki core always stays.
 |---|---|
 | `product` | Spec pages, roadmap, Home dashboard, for KBs that feed software (ADRs in `decisions/` always stay) |
 | `orchestrator` | Parent-KB federation: children manifest, routing workflow, child-aware lint |
-| `media-capture` | `/transcript` + `/snippet` for podcast and video sources |
+| `media-capture` | `/transcript` for podcast and video sources |
 | `insight` | `/research`, `/scout` and `/connect`, plus the `staging/` queues |
 | `architecture` | `/architecture-guide` and the `architecture/` pages and diagrams |
 | `mcp-server` | The read-only MCP feed |

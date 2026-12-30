@@ -42,7 +42,7 @@ def test_requires_fixed_point():
 HASH_TEXT = """\
 keep_always = 1
 # sf:begin(media-capture)
-[snippet]
+[transcript]
 glossary = {}
 # sf:end(media-capture)
 child_check()  # sf:keep-if(orchestrator)

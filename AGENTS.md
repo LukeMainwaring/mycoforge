@@ -101,7 +101,6 @@ never superseded by you: set `status: contested`, cite both, and ask.
 | any question about the domain | **Query** |
 | "lint", "health check", "clean up the wiki" | **Lint** |
 | `/transcript <url>` | **Transcript** — fetch into `raw/podcasts/` | <!-- sf:keep-if(media-capture) -->
-| `/snippet <file>` | **Snippet** — carve `==highlights==` into a clip | <!-- sf:keep-if(media-capture) -->
 | `/research <topic>` | **Research** — source discovery into `raw/` | <!-- sf:keep-if(insight) -->
 | `/scout [Nd]` | **Scout** — standing watch for fresh sources, staged in `staging/scout.md` | <!-- sf:keep-if(insight) -->
 | `/connect` | **Connect** — bridge weakly-linked pages | <!-- sf:keep-if(insight) -->
@@ -173,17 +172,14 @@ It also stages a `/scout` run (skipped with `quick`); that run section in
 <!-- sf:end(insight) -->
 
 <!-- sf:begin(media-capture) -->
-### Transcript and Snippet
+### Transcript
 
-Two capture skills that populate `raw/` and **never** touch the wiki (capture is
-mechanical; ingestion stays a separate, deliberate step):
-
-- **`/transcript`** (`.agents/skills/transcript/`) — pulls a YouTube/podcast
-  transcript into `raw/podcasts/` with dated naming, source frontmatter, and
-  `[MM:SS]` anchors.
-- **`/snippet`** (`.agents/skills/snippet/`) — carves the passages the user marked
-  with `==highlight==` out of a transcript into a structured clip file, applying
-  the ASR-correction glossary from `kb.toml` `[snippet]`.
+**`/transcript`** (`.agents/skills/transcript/`) pulls a YouTube/podcast
+transcript, or one time range of it, into `raw/podcasts/` with dated naming,
+source frontmatter, and `[MM:SS]` anchors. It populates `raw/` and **never**
+touches the wiki: capture is mechanical, and ingestion stays a separate,
+deliberate step. Ingest corrects misheard words from `kb.toml`
+`[transcript.glossary]`; the saved file stays as captured.
 <!-- sf:end(media-capture) -->
 
 <!-- sf:begin(insight) -->
@@ -334,7 +330,8 @@ This repo is a MycoForge-template instance. The template machinery lives in
 - After touching any feature seam, re-run `bash .template/verify_matrix.sh`.
 - Skills copied from mattpocock/skills are listed in `.agents/skills/VENDORED.md`,
   and no skill here updates them; `/sync-upstream` owns everything else vendored
-  from the template.
+  from the template, except skill folders holding a `.skill-sync` file, which
+  another sync delivers.
 - All per-instance data (lint terms, link allowlists, glossaries, children) lives
   in `kb.toml`, **never hard-coded in Python** — that's what keeps the vendored
   code byte-identical across instances and lets `/sync-upstream` port template

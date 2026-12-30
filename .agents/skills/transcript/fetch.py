@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Fetch a YouTube podcast transcript and save it to raw/podcasts/.
+"""Fetch a YouTube podcast transcript and save it as Markdown.
 
-Capture only: this populates raw/ and never ingests into the wiki.
+Writes to raw/podcasts/ unless --out-dir names another folder. Capture only:
+it never ingests into the wiki.
 
 Usage:
     fetch.py <url>
     fetch.py <url> --clip 30:20-31:50 --topic "key argument"
     fetch.py <url> --clip 1:05:30-1:07:00 --topic "methodology"
     fetch.py <url> --show "Acquired"
+    fetch.py <url> --out-dir "interviews/transcripts"
     fetch.py <url> --cookies-from-browser chrome   # after an HTTP 429
     fetch.py <url> --force                         # overwrite an existing file
 
@@ -28,21 +30,30 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-
 # --- locating the project ---------------------------------------------------
 
+DEFAULT_OUT_DIR = Path("raw") / "podcasts"
+
+
 def find_project_root() -> Path:
-    """Walk up from this file looking for the schema file + raw/ to anchor on.
-    AGENTS.md is canonical; CLAUDE.md is its symlink, so either identifies a KB."""
-    here = Path(__file__).resolve()
-    for ancestor in [here, *here.parents]:
-        has_schema = (ancestor / "AGENTS.md").is_file() or (ancestor / "CLAUDE.md").is_file()
-        if has_schema and (ancestor / "raw").is_dir():
+    """The first folder above this file holding the schema file. AGENTS.md is
+    canonical; CLAUDE.md is its symlink, so either one identifies a vault."""
+    for ancestor in Path(__file__).resolve().parents:
+        if (ancestor / "AGENTS.md").is_file() or (ancestor / "CLAUDE.md").is_file():
             return ancestor
-    sys.exit(
-        "error: could not locate the KB root "
-        "(no AGENTS.md/CLAUDE.md + raw/ found above this script)"
-    )
+    sys.exit("error: no AGENTS.md or CLAUDE.md found above this script")
+
+
+def resolve_out_dir(root: Path, out_dir: str | None) -> Path:
+    """The folder to write to. A relative --out-dir hangs off the root, an
+    absolute one wins the join. The default needs an existing raw/, so a vault
+    without that layer never grows one by accident."""
+    if out_dir:
+        return root / out_dir
+    if not (root / "raw").is_dir():
+        sys.exit("error: this vault has no raw/ folder; "
+                 "pass --out-dir to say where the transcript goes")
+    return root / DEFAULT_OUT_DIR
 
 
 def require_yt_dlp() -> None:
@@ -88,7 +99,7 @@ def get_metadata(url: str, info_path: Path, cookie_args: list[str]) -> dict:
     every entry before we reject it."""
     res = run_yt_dlp(
         ["-J", "--skip-download", "--no-playlist", "--flat-playlist",
-         *cookie_args, url],
+         *cookie_args, "--", url],
         "metadata fetch",
     )
     info_path.write_text(res.stdout, encoding="utf-8")
@@ -148,15 +159,15 @@ def fetch_captions(
 # --- VTT parsing ------------------------------------------------------------
 
 CUE_TIME_RE = re.compile(
-    r"^(\d{2}:\d{2}:\d{2}\.\d{3})\s+-->\s+(\d{2}:\d{2}:\d{2}\.\d{3})"
+    r"^((?:\d+:)?\d{2}:\d{2}\.\d{3})\s+-->\s+((?:\d+:)?\d{2}:\d{2}\.\d{3})"
 )
 INLINE_TAG_RE = re.compile(r"<[^>]+>")
 
 
 def vtt_time_to_seconds(s: str) -> float:
-    h, m, rest = s.split(":")
-    sec, ms = rest.split(".")
-    return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
+    """`HH:MM:SS.mmm`, or `MM:SS.mmm` (the hours are optional in VTT)."""
+    *hours, m, sec = s.split(":")
+    return int(hours[0] if hours else 0) * 3600 + int(m) * 60 + float(sec)
 
 
 def parse_vtt(vtt_text: str) -> list[tuple[float, float, list[str]]]:
@@ -166,13 +177,17 @@ def parse_vtt(vtt_text: str) -> list[tuple[float, float, list[str]]]:
     operate at the line level — YouTube auto-captions emit a rolling window where
     each cue contains one or two prior lines plus a new line, and cue-level dedup
     misses that pattern entirely.
+
+    An empty line ends a cue, so anything outside one (the header, notes, styles,
+    cue numbers) is ignored. YouTube pads cues with a single space, not an empty
+    line, and those stay inside the cue.
     """
     cues: list[tuple[float, float, list[str]]] = []
     cur_start: float | None = None
     cur_end: float | None = None
     cur_lines: list[str] = []
 
-    def flush():
+    def flush() -> None:
         nonlocal cur_start, cur_end, cur_lines
         if cur_start is not None and cur_lines:
             cues.append((cur_start, cur_end or cur_start, list(cur_lines)))
@@ -186,12 +201,8 @@ def parse_vtt(vtt_text: str) -> list[tuple[float, float, list[str]]]:
             cur_start = vtt_time_to_seconds(m.group(1))
             cur_end = vtt_time_to_seconds(m.group(2))
             continue
-        if not line.strip():
-            continue
-        if line.startswith(("WEBVTT", "Kind:", "Language:", "NOTE")):
-            continue
-        # Bare cue numbers between cues
-        if cur_start is None and line.strip().isdigit():
+        if not line:
+            flush()
             continue
         # Order matters: unescape FIRST so HTML-encoded inline tags like
         # `&lt;c&gt;` become visible `<c>`, then strip them.
@@ -225,10 +236,10 @@ def cues_to_timed_lines(
 def split_into_turns(
     timed_lines: list[tuple[float, str]],
 ) -> list[list[tuple[float, str]]]:
-    """Split timed lines on `>>` speaker-turn markers (YouTube manual-caption
+    """Split timed lines on `>>` speaker-turn markers (a YouTube caption
     convention). Each `>>` boundary opens a new turn; both halves of a `>>`
-    that falls mid-line keep the parent cue's start_s. Auto-caption transcripts
-    have no `>>` markers and collapse to a single turn (no behavior change)."""
+    that falls mid-line keep the parent cue's start_s. Captions without `>>`
+    markers collapse to a single turn."""
     turns: list[list[tuple[float, str]]] = [[]]
     for start_s, line in timed_lines:
         parts = re.split(r"\s*>>\s*", line)
@@ -242,47 +253,35 @@ def split_into_turns(
     return [t for t in turns if t]
 
 
-def _break_runons(sent: str, max_words: int = 120, target: int = 60) -> list[str]:
-    """If a 'sentence' (text between two [.!?]\\s+ boundaries) exceeds max_words,
-    fall back to comma-boundary splits coalesced into ~target-word fragments.
-    Catches long un-punctuated monologues that survive the speaker-turn split."""
-    if len(sent.split()) <= max_words:
-        return [sent]
-    sub = re.split(r"(?<=,)\s+", sent)
-    if len(sub) == 1:
-        return [sent]  # no commas either; nothing we can do
-    out: list[str] = []
-    cur: list[str] = []
-    cur_words = 0
-    for s in sub:
-        cur.append(s)
-        cur_words += len(s.split())
-        if cur_words >= target:
-            out.append(" ".join(cur))
-            cur = []
-            cur_words = 0
-    if cur:
-        out.append(" ".join(cur))
-    return out
+# Some captions carry no punctuation at all. Without a cap, the whole
+# episode would merge into one "sentence" and one paragraph with one anchor.
+MAX_SENTENCE_WORDS = 100
 
 
-def _merge_unterminated(
+def merge_unterminated(
     timed_sents: list[tuple[float, str]],
 ) -> list[tuple[float, str]]:
-    """Merge consecutive (t, sent) tuples where the prior sentence doesn't end
-    with .!? — handles sentences that straddle two cues. The first occurrence's
-    start_s is preserved (it's when the speech started)."""
+    """Join fragments until one ends with .!?, so a sentence that straddles
+    cues reads as one, or until it reaches MAX_SENTENCE_WORDS. Each result keeps
+    the start_s of its first fragment (when the speech started)."""
     merged: list[tuple[float, str]] = []
+    parts: list[str] = []
+    words = 0
+    first_s = 0.0
     for start_s, sent in timed_sents:
-        if merged and not merged[-1][1].rstrip().endswith((".", "!", "?")):
-            ps, ps_sent = merged[-1]
-            merged[-1] = (ps, ps_sent + " " + sent)
-        else:
-            merged.append((start_s, sent))
+        if not parts:
+            first_s = start_s
+        parts.append(sent)
+        words += len(sent.split())
+        if sent.endswith((".", "!", "?")) or words >= MAX_SENTENCE_WORDS:
+            merged.append((first_s, " ".join(parts)))
+            parts, words = [], 0
+    if parts:
+        merged.append((first_s, " ".join(parts)))
     return merged
 
 
-def select_anchor_format(duration_s: float | int | None) -> str:
+def select_anchor_format(duration_s: float | None) -> str:
     """Return 'hmmss' for episodes >= 1 hour, else 'mmss'. Fallback 'mmss'
     when duration is unknown."""
     if duration_s and duration_s >= 3600:
@@ -305,21 +304,17 @@ def lines_to_paragraphs(
     target_words: int = 200,
     anchor_fmt: str = "mmss",
 ) -> str:
-    """Sentence-split timed fragments (carrying start_s through), apply
-    _break_runons to long sentences, merge unterminated-sentence straddles,
-    then wrap into ~target_words paragraphs. Each paragraph starts with
+    """Sentence-split timed fragments (carrying start_s through), rejoin
+    sentences that straddle fragments, then wrap into ~target_words paragraphs. Each paragraph starts with
     `[MM:SS] ` (or `[H:MM:SS] `) using the start_s of its first sentence."""
     timed_sents: list[tuple[float, str]] = []
     for start_s, frag in timed_fragments:
         for sent in re.split(r"(?<=[.!?])\s+", frag):
             sent = sent.strip()
-            if not sent:
-                continue
-            chunks = _break_runons(sent)
-            for chunk in chunks:
-                timed_sents.append((start_s, chunk))
+            if sent:
+                timed_sents.append((start_s, sent))
 
-    timed_sents = _merge_unterminated(timed_sents)
+    timed_sents = merge_unterminated(timed_sents)
 
     paragraphs: list[str] = []
     cur_sents: list[str] = []
@@ -351,7 +346,7 @@ def cues_to_prose(
     """Flatten cues to prose. Dedups at the line level (rolling-window absorption),
     splits on `>>` speaker-turn markers, paragraph-wraps each turn with `[MM:SS]`
     anchors at paragraph starts, and prefixes turns 2+ with `— ` (em-dash).
-    Auto-caption transcripts (no `>>`) collapse to a single turn — anchors still
+    Captions without `>>` collapse to a single turn — anchors still
     fire."""
     timed = cues_to_timed_lines(cues)
     turns = split_into_turns(timed)
@@ -381,7 +376,8 @@ def parse_clock(s: str) -> int:
 def slice_cues(
     cues: list[tuple[float, float, list[str]]], start_s: float, end_s: float
 ) -> list[tuple[float, float, list[str]]]:
-    return [c for c in cues if c[1] >= start_s and c[0] <= end_s]
+    """Cues that overlap the range. One that only touches an edge is outside."""
+    return [c for c in cues if c[1] > start_s and c[0] < end_s]
 
 
 # --- filename / formatting --------------------------------------------------
@@ -393,14 +389,14 @@ _TRAILING_STOPWORDS = frozenset({
 
 
 def safe_stem(s: str, max_len: int = 80) -> str:
-    """Apply the schema's Obsidian path-breaker rules. Replace `/` with `-` (no
+    """Apply the Obsidian path-breaker rules. Replace `/` and `\\` with `-` (no
     spaces), `:` with ` -` (so "Show: Episode" reads naturally as "Show -
-    Episode"), and strip the rest (`#`, `?`, `|`, `[`, `]`). Truncate at word
+    Episode"), and strip the rest (`#`, `^`, `?`, `|`, `[`, `]`). Truncate at word
     boundaries — and drop trailing stopwords ("on", "the", "and", ...) — so
     titles don't end on a visibly-truncated preposition like "...Journey to"."""
-    s = s.replace("/", "-")
+    s = s.replace("/", "-").replace("\\", "-")
     s = s.replace(":", " -")
-    s = re.sub(r"[?#|\[\]]", "", s)
+    s = re.sub(r"[?#^|\[\]]", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     s = s.rstrip("-").strip()
     if len(s) > max_len:
@@ -421,7 +417,7 @@ def safe_stem(s: str, max_len: int = 80) -> str:
     return s
 
 
-def fmt_duration(seconds: int | float | None) -> str:
+def fmt_duration(seconds: float | None) -> str:
     if not seconds:
         return ""
     total = int(seconds)
@@ -453,8 +449,9 @@ def describe(
     )
     if clip_m:
         # Truncate the base, never the clip suffix, so clips stay distinct.
-        topic_label = args.topic or f"{clip_m.group(1)}-{clip_m.group(2)}"
-        stem += " " + safe_stem(f"(clip - {topic_label})")
+        # Without a topic the range names the clip, with `.` for the illegal `:`.
+        topic_label = args.topic or args.clip.replace(":", ".")
+        stem += f" (clip - {safe_stem(topic_label)})"
     out_path = out_dir / f"{stem}.md"
     return title, show, published, duration_s, out_path
 
@@ -463,11 +460,14 @@ def describe(
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Fetch a YouTube podcast transcript to raw/podcasts/."
+        description="Fetch a YouTube podcast transcript to a Markdown file."
     )
     ap.add_argument("url")
     ap.add_argument("--clip", help="Time range MM:SS-MM:SS or HH:MM:SS-HH:MM:SS")
-    ap.add_argument("--topic", help="Topic label for the snippet filename")
+    ap.add_argument("--topic", help="Topic label for the clip's filename")
+    ap.add_argument("--out-dir", metavar="DIR",
+                    help="Where to save, relative to the vault root or absolute "
+                         "(default: raw/podcasts)")
     ap.add_argument("--lang", default="en", help="Caption language (default: en)")
     ap.add_argument("--show", help="Override the show / channel name")
     ap.add_argument("--cookies-from-browser", metavar="BROWSER",
@@ -476,6 +476,8 @@ def main() -> None:
                     help="Overwrite the output file if it already exists")
     args = ap.parse_args()
 
+    if args.topic and not args.clip:
+        ap.error("--topic names a clip; pass --clip too")
     clip_m = None
     if args.clip:
         clip_m = CLIP_RE.match(args.clip)
@@ -484,11 +486,13 @@ def main() -> None:
                 f"bad --clip format: {args.clip!r} "
                 "(expected MM:SS-MM:SS or HH:MM:SS-HH:MM:SS)"
             )
+        start_s, end_s = parse_clock(clip_m.group(1)), parse_clock(clip_m.group(2))
+        if end_s <= start_s:
+            sys.exit(f"--clip end ({clip_m.group(2)}) must be after start ({clip_m.group(1)})")
 
     require_yt_dlp()
     project_root = find_project_root()
-    out_dir = project_root / "raw" / "podcasts"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = resolve_out_dir(project_root, args.out_dir)
     cookie_args = (["--cookies-from-browser", args.cookies_from_browser]
                    if args.cookies_from_browser else [])
 
@@ -500,10 +504,12 @@ def main() -> None:
             sys.exit("this is a playlist URL; pass a single video URL")
 
         title, show, published, duration_s, out_path = describe(meta, args, clip_m, out_dir)
+        shown = (out_path.relative_to(project_root)
+                 if out_path.is_relative_to(project_root) else out_path)
         if out_path.exists() and not args.force:
             sys.exit(
-                f"{out_path.relative_to(project_root)} already exists "
-                "(it may carry your ==highlights==); pass --force to overwrite"
+                f"{shown} already exists "
+                "(it may carry your ==highlights== or notes); pass --force to overwrite"
             )
 
         track = pick_caption_track(meta, args.lang)
@@ -525,16 +531,10 @@ def main() -> None:
     anchor_fmt = select_anchor_format(duration_s)
 
     if clip_m:
-        start_s = parse_clock(clip_m.group(1))
-        end_s = parse_clock(clip_m.group(2))
-        if end_s <= start_s:
-            sys.exit(f"--clip end ({clip_m.group(2)}) must be after start ({clip_m.group(1)})")
-        sliced = slice_cues(cues, start_s, end_s)
-        if not sliced:
+        cues = slice_cues(cues, start_s, end_s)
+        if not cues:
             sys.exit(f"no captions found in time range {args.clip}")
-        body = cues_to_prose(sliced, anchor_fmt=anchor_fmt)
-    else:
-        body = cues_to_prose(cues, anchor_fmt=anchor_fmt)
+    body = cues_to_prose(cues, anchor_fmt=anchor_fmt)
     is_clip = clip_m is not None
 
     fm: list[str] = ["---"]
@@ -559,11 +559,12 @@ def main() -> None:
     fm.append("---")
 
     content = "\n".join(fm) + f"\n\n# {title}\n\n{body}\n"
+    out_dir.mkdir(parents=True, exist_ok=True)
     out_path.write_text(content, encoding="utf-8")
 
     # Single-line summary on stdout for the calling skill to relay.
     summary_bits = [
-        f"saved: {out_path.relative_to(project_root)}",
+        f"saved: {shown}",
         f"show: {show}",
         f"duration: {fmt_duration(duration_s) or 'unknown'}",
         f"captions: {source}",

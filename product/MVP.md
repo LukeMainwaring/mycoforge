@@ -15,7 +15,7 @@ What v0.1 of the template ships (this repo):
   self-referential example content, `scripts/lint.py` with its checks driven from
   `kb.toml`.
 - **Five cuttable features**: `product` (this layer), `orchestrator`
-  (federation), `media-capture` (`/transcript` + `/snippet`), `insight`
+  (federation), `media-capture` (`/transcript`), `insight`
   (`/research` + `/connect`), `mcp-server` (read-only search/read/index).
 - **Template machinery**: `.template/features.toml`, deterministic
   `onboard.py` prune+rename, `verify_matrix.sh` proving all four representative
