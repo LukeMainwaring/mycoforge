@@ -47,7 +47,7 @@ basis: self-reported
 
 ### Past about 100 attempts, more only pay off where a check can pick the winner
 basis: measured
-- [[sources#monkeys]] With no automatic check, majority voting and reward models "plateau around 100 samples" while the share of problems with a right answer somewhere in the pile keeps rising (82.9% at 100 attempts, 98.44% at 10,000, on MATH). Majority voting over the same range gained under one point, 40.50% to 41.41%.
+- [[sources#monkeys]] With no automatic check, majority voting and reward models "plateau around 100 samples" while the share of problems with a right answer somewhere in the pile keeps rising (82.9% at 100 attempts, 98.44% at 10,000, on MATH). Over the same range the best of those methods gained under one point, 40.50% to 41.41%.
 - [[sources#monkeys]] With one, SWE-bench Lite went from 15.9% to 56% over 250 attempts.
 - [[sources#monkeys]] Producing good answers was not the problem: of 105 reasoning chains behind correct answers, checked by hand, over 90% were sound.
 - Limits: the 56% is scored with the benchmark's own tests, which a team fixing a real issue would not have. Independent attempts, same prompt.
