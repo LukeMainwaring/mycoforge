@@ -1,7 +1,13 @@
 ---
 type: concept
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-30
+answers:
+  - "Should I remove rules and checks from my agent's prompt when a new model comes out?"
+  - "Which harness patterns waste money on current models?"
+  - "Do instructions like 'double-check your work' or 'be extra careful' help?"
+  - "Should agents get general tools or narrow ones?"
+  - "Why does my agent stop before the work is done?"
 sources:
   - "[[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]"
   - "[[2026-12-08 Our PRs Doubled Every 45 Days (Anthropic)]]"
@@ -23,6 +29,14 @@ tags: [ai-native, agents, harness]
 ---
 
 # Harness Calibration
+
+**Short answer.** Structure that patched an older model tends to hold back a
+newer one, so with each model generation remove what no longer helps: repeated
+checking, per-step reviewers, forced delegation, fixed steps, emphasis words,
+budgets that are too small. Keep hard limits, required approvals and a check on
+finished work. The direction comes from Anthropic writing about its own models,
+with some outside support; the cost figures come from a benchmark its authors
+call a toy, so measure on your own harness before and after.
 
 A harness is the prompts, tools, sub-agents and limits wrapped around a model.
 [[Lance Martin]]'s argument in
@@ -60,18 +74,19 @@ Three groups, each with the weakness it once patched:
 | Reasoning scaffolds, think tools | no built-in thinking | unnecessary in most cases since interleaved thinking |
 | Fixed steps and rules | not knowing how to do the task | a rule decided in advance can be wrong for the case in front of it |
 | Narrow, single-purpose tools | actions that were hard to find | the tool's author has decided in advance what can be done |
-| Mandatory delegation, fixed sub-agent roles | weak context management | forced delegation raised cost about 55%; the lead repeated the lookups anyway |
+| Mandatory delegation, fixed sub-agent roles | weak context management | forced delegation raised cost about 55%, accuracy not reported; the lead often repeated the lookups anyway |
 | Hidden or undersized budgets | (limits on output and time) | the agent stops early or misjudges how long it has |
-| Boosters (IMPORTANT, MUST) | weak instruction following | "be extra careful" raised cost about 11% |
+| Boosters (IMPORTANT, MUST) | weak instruction following | "be extra careful" raised cost about 11%, accuracy not reported |
 
-> [!claim] On current models, re-check instructions, per-step reviewers, forced delegation and emphasis words add cost without adding accuracy
+> [!claim] On current models, re-check instructions, per-step reviewers, forced delegation and emphasis words add cost; for the first two, a test also found no accuracy gain
 > confidence: low · status: supported
 > evidence: on a support-desk benchmark with Claude Opus 5.5: a rule to look
 > an order up again after any refund or escalation, cost up about 23%
 > "without any gain in performance"; a reviewer model on every tool call, cost
 > per ticket up about 89%, and it "didn’t improve accuracy"; a mandate to send
 > fact-finding to a specialist, up about 55% over offering the same
-> specialist; "be extra careful on every ticket", up about 11%. Running the
+> specialist; "be extra careful on every ticket", up about 11%. For those last two the
+> source reports only the cost and says nothing about accuracy. Running the
 > matching audit on eight planted patterns cut cost per ticket about 23%
 > while accuracy moved from 99.1% to 99.9% —
 > [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]]. Low: the authors call
@@ -147,6 +162,19 @@ security, login, credentials and compliance paths kept theirs
 
 For unattended runs the source adds one piece of structure: a tool for the
 agent to report problems with its task or environment ([[Unattended Agent State]]).
+
+## Not known
+
+- **Whether forced delegation or "be extra careful" changed accuracy.** The
+  source gives only their cost.
+- **When an extra check does pay off.** Baseline accuracy on the benchmark was
+  near its ceiling, so it could not show such a case.
+- **Which of the eight planted patterns the audits fixed best.** Only averages
+  across all eight are given.
+- **Whether the cost figures carry to other models.** The injected-pattern
+  tests name one model, Claude Opus 5.5.
+- **What Claude Code's evaluations measured** when 80% of the system prompt
+  was removed. The source says only "no measurable loss".
 
 ## Relation to this KB
 

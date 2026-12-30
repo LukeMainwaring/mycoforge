@@ -20,7 +20,10 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[AI-Native Role Archetypes]] — Dorsey's IC/DRI/AI-founder × Claude Code's hiring profiles × the founder archetype
 - [[AI-Native Startup Lifecycle]] — Idea/MVP/Launch/Scale remapped: exit criteria and AI-specific failure modes
 - [[Founder as Orchestrator]] — founder as director of agents; the inverted failure modes of effortless building
-- [[Verification Bottleneck]] — the constraint moves from writing code to judging it; past about 100 attempts, more only pay off where a check can pick the winner; producing got cheap, reviewing did not, and slop compounds; Anthropic's outcome-tuned review and revert rate
+- [[Verification Bottleneck]] — start here on review and checking: the constraint moves from writing code to judging it; producing got cheap, reviewing did not, and slop compounds; the founder's version; links the three pages below
+- [[Verification Layer]] — what to build so agents can ship: invariants, evals, deterministic gates, review agents; a separate checker, on finished work; the enterprise version
+- [[Review at Volume]] — keeping up when PRs keep doubling: Spawn's checks after merge, Anthropic's outcome-tuned review and revert rate, metrics for the bottleneck
+- [[Repeated Attempts and Checkers]] — past about 100 attempts, more only pay off where a check can pick the winner; how often test suites are flaky or reject correct answers
 - [[Just-in-Time Planning]] — prototypes replace design docs when building is cheap; plan in proportion to expected pain
 - [[Everyone Ships]] — non-technical staff ship the 0→1 prototype; the mechanisms that make it systemic
 - [[Fix the Principle, Not the Example]] — how a self-improving loop learns from corrections without overfitting; Cainex's back-tested loop
@@ -30,14 +33,14 @@ The catalog: every wiki page, one line each. Updated on every ingest.
 - [[Advisory and Deterministic Controls]] — skills advise, hooks enforce; the layered control model and where each layer runs
 - [[Tiered Autonomy]] — autonomy scaled by deviation, environment, change size, and guardrail maturity; stops at the production gate, contested by Spawn and by Anthropic's own two/one/zero human approvals by risk class; METR's time horizon: seven-month doubling at 50%, 4-6x shorter at 80%
 - [[Token Efficiency]] — cost per successful task as the unit; routing, plan/execute model split, cost per accepted PR (Warp's $80 → $15–20), benchmarks on your own runs, fine-tuned open models
-- [[Progressive Disclosure]] — metadata at the top of knowledge files so agents load only the slice they need; this KB is one
+- [[Progressive Disclosure]] — metadata at the top of knowledge files so agents load only the slice they need; the index is for routing, not reasoning; what WikiSkill's flat call count does and does not show; this KB is one
 - [[Skill Evolution]] — agents improving their own skills from traces; WikiSkill's persistent wiki between raw and skills, gated and rolled back; Warp's Skill Doctor, gated by a person; DGM's archive of every variant vs a better-than-best gate
 - [[Belief Ledger]] — gbrain's append-only record of what a brain believed and when: diff beliefs not rows, logical identity, two clocks, trust per event, disclosed coverage
 - [[Provenance Tags]] — obsidian-wiki's extracted / inferred / ambiguous mark on every claim, with lint for speculative drift; origin vs standing against this KB's callouts; why the lint does not transfer
 - [[Unattended Agent State]] — Anthropic's daily-brief pattern: read-only preferences vs read-write state, per-source bookmarks, append-only ledger, verify then confirm then record; what `/scout` has and lacks
 - [[Stigmergic Coordination]] — agents coordinate through the code, not messages: Spawn's no-PR, fix-forward, hourly-convergence engineering; the gate moves to irreversibility
 - [[Agent Fleets, Not Teammates]] — one host's case that agents organize as an orchestrator plus disposable sub-agents over shared context, not a roster of named teammates; low confidence
-- [[Harness Calibration]] — harness structure that patched an older model over-constrains the next: redundant checks, fixed steps, narrow tools, forced delegation, undersized budgets; what stays (hard limits, approvals, final checks)
+- [[Harness Calibration]] — harness structure that patched an older model over-constrains the next: redundant checks, fixed steps, narrow tools, forced delegation, undersized budgets; what stays (hard limits, approvals, final checks); toy-benchmark costs, with accuracy reported for only some
 - [[Agent Readiness]] — Factory's repository scorecard: eight pillars of yes/no signals, five levels, Level 3 as the floor for unattended agents, share of repos at Level 3+ as the headline number; one vendor, low confidence
 
 ## People

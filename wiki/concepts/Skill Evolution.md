@@ -119,7 +119,7 @@ does.
 | Ablation: proposer with vs without the wiki (Gemini-3.5-Flash) | 63.7% vs 48.7% |
 | Ablation: executor given wiki access | 63.7% to 60.9% |
 | Accepted skill updates landing in iterations 0–1 | 39–58%, the rest through iteration 7 |
-| Optimizer LLM calls per iteration | 1 + ReAct turns (about 10–20), independent of training-set size |
+| Optimizer LLM calls per iteration | 1 + ReAct turns (about 10–20), independent of training-set size in full-batch mode, as the paper ran it; a count of calls, not cost |
 | Wiki growth per run | 6–9 patterns created, 7–18 edits, pages of 18–48 lines |
 
 ## Keeping the variants that lost

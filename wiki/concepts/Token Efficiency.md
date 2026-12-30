@@ -134,7 +134,8 @@ as above, at a larger number; one company's self-report.
 [[2026-12-08 Unhobbling Agent Harnesses (Anthropic)]] prices structure a
 newer model no longer needs: on a toy benchmark, a per-step reviewer raised
 cost per ticket about 89%, forced delegation about 55%, a re-check rule
-about 23% and "be extra careful" about 11%, none with an accuracy gain. It
+about 23% and "be extra careful" about 11%. The source reports no accuracy gain for the
+reviewer and the re-check rule, and only cost for the other two. It
 also shows the unit failing from the other side: a visible token budget set
 too low cut late-shift tickets resolved to 41%, so the saving came out of
 the successes. Effort is set with the effort parameter, not with prompt
