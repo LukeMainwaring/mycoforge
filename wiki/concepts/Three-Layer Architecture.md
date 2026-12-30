@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-10
-updated: 2026-10-23
+updated: 2026-12-30
 sources:
   - "[[2026-04-04 LLM Wiki (Karpathy)]]"
   - "[[2026-08-27 WikiSkill - Compiling Agent Experience into Persistent Knowledge for Skill Evolution]]"
@@ -87,8 +87,8 @@ the wiki only ever patched, never reset; one paper, one harness.
 ## What the wiki layer does not record
 
 gbrain's [[Belief Ledger]] design ([[2026-10-15 gbrain Belief Ledger Design (Garry Tan)]])
-argues that, for its own synced sources, markdown plus git cannot answer
-"what did this brain believe at time T": "a fence carries what is true now,
+argues that, for its own synced sources, markdown plus git cannot answer what
+the brain believed at a given time: "a fence carries what is true now,
 git carries file history without observation time, and a fence format change
 produces held files." gbrain is a database, so it adds an append-only ledger
 of belief transitions keyed on logical identity. The third failure is
@@ -137,9 +137,9 @@ properties of the wiki layer; the schema layer is spread across 39 skill
 files rather than one `AGENTS.md`.
 
 OpenWiki ([[2026-10-22 langchain-ai openwiki (repo)]]) splits the schema layer by
-owner instead. The user's brief is `openwiki/INSTRUCTIONS.md`, read "for scope
-and priorities but never rewrite[n] during normal runs"; the tool's own
-instructions to the host agent go into a managed
+owner instead. The user's brief is `openwiki/INSTRUCTIONS.md`, which OpenWiki
+"reads for scope and priorities but never rewrites during normal runs"; the
+tool's own instructions to the host agent go into a managed
 `<!-- OPENWIKI:START -->…<!-- OPENWIKI:END -->` block in the repo's
 `AGENTS.md`, the one part of that file it rewrites. Claim state leaves the
 markdown for a sidecar under `openwiki/.claims/` so "the Markdown stays

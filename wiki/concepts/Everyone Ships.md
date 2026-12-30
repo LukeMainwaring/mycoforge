@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-09-06
+updated: 2026-12-30
 sources:
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
@@ -42,15 +42,16 @@ wall in [[Founder as Orchestrator]].
 > selected by the vendor. Third source, as prescription:
 > [[Alex Lieberman]]'s feature 24, "everyone is a builder," including
 > executives; the host draws the same limit from the other direction: "I am
-> not sure that every single knowledge worker goes from doing their work to
-> managing agents that do their work… What I feel much more confident saying
-> is that the capacity to build, to use code, to develop prototypes… is now a
-> critical capability" — [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
+> not sure that every single person and every single knowledge worker goes from
+> doing their work to managing agents that do their work… What I feel much more
+> confident saying is that the capacity to build, to use code, to develop
+> prototypes… is now a critical capability" —
+> [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]].
 
 The enterprise version in [[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]
 hands the first two SDLC stages to non-engineers outright: the originator
 brainstorms with Claude in claude.ai or Cowork and a version-control
-connector commits `intent.md` on their behalf, "so contributors without git
+connector commits `intent.md` on their behalf, so "contributors without git
 experience don't need to use git directly"; the product owner then produces
 `spec.md` in one session with the org's skills loaded — "No engineering
 skill is required" — and mocks the front end in Claude Design before

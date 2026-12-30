@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-01
+updated: 2026-12-30
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
@@ -117,5 +117,6 @@ The companion discipline is killing obsolete process: team members have
 explicit permission to question and kill rituals that no longer close a gap
 ("pick your noisiest workflow… is it still serving its purpose?"). Processes
 built for expensive engineering time don't dissolve on their own. Neither do
-old code paths: Commure's "a rebuild isn't done… until the old path is gone"
-extends the same discipline to code ([[Build for Rebuilding]]).
+old code paths: Commure's "A rebuild isn't done when the new path ships. It's
+done when the old path is gone" extends the same discipline to code
+([[Build for Rebuilding]]).

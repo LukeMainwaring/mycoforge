@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-02
+updated: 2026-12-30
 sources:
   - "[[2026-05-06 The Founders Playbook (Anthropic)]]"
   - "[[2026-08-20 The Claude Code Guide For Startups]]"
@@ -36,10 +36,11 @@ happens to the *founder's own* job.
 > [!claim] The founder role shifts from individual contributor to orchestrator of agents
 > confidence: medium · status: supported
 > evidence: "the founder role becomes much less individual contributor and much
-> more orchestrator of agents… The founder's attention shifts up the stack toward
-> generating ideas and directing the systems that carry those ideas out" —
-> [[2026-05-06 The Founders Playbook (Anthropic)]]. Rhymes with Dorsey's
-> AI-founder archetype and Hu's one-person-does-a-team's-work framing.
+> more orchestrator of agents… The founder's attention shifts up the stack
+> toward the higher-order work: generating ideas and directing the systems… that
+> carry those ideas out" — [[2026-05-06 The Founders Playbook (Anthropic)]].
+> Rhymes with Dorsey's AI-founder archetype and Hu's
+> one-person-does-a-team's-work framing.
 
 > [!claim] AI dissolves the wall between technical and non-technical founders
 > confidence: medium · status: supported
@@ -100,8 +101,8 @@ names two jobs left:
 > [!claim] Agents compound small improvements but will not propose large rewrites or 100x goals; asking for those is the human job
 > confidence: medium · status: supported
 > evidence: "The models are great at compounding 2% changes for weeks on end.
-> They're really bad at stopping and going, 'These 100,000 lines of code
-> could be 10,000'… They're too anchored on what exists today," and "the
+> They're really bad at stopping and going, 'You know what? These 100,000 lines
+> of code could be 10,000'… They're too anchored on what exists today," and "the
 > models also won't ask for 100x on their own, so we do" —
 > [[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]].
 > One CEO's observation of current models; the source expects deletion, at

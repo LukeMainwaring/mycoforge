@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-09-06
+updated: 2026-12-30
 sources:
   - "[[2026-06-03 Running an AI-native Engineering Org (Anthropic)]]"
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
@@ -103,7 +103,7 @@ stops being a people-question: ask Claude, not the code's author.
 > but none reports what happens when it is absent.
 
 The host's conclusion from it is a fourth framing to add to the three below:
-"everyone is becoming a manager of agents as well as an implementer of their
+"everyone is becoming a manager of agents as well as an implement[er] of their
 own work," which he calls "nothing short of a new management discipline" that
 "applies not just to the current managers but to everyone" and will be
 learned "through experience and failure." Note his own hedge on

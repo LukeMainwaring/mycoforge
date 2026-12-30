@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-10-23
-updated: 2026-10-23
+updated: 2026-12-30
 sources:
   - "[[2026-10-15 gbrain Belief Ledger Design (Garry Tan)]]"
   - "[[2026-10-08 Building Effective Agent Automations (Anthropic)]]"
@@ -78,8 +78,8 @@ Every event keeps `recorded_at` (when the brain recorded it) apart from
 `source_time` (the time the evidence claims for itself: git commit time, a
 frontmatter date, `valid_from`). Imported timestamps never populate
 `recorded_at`. Reads expose the two clocks as two parameters: `as_of` for
-valid time ("what was true on this date") and `known_as_of` for recorded time
-("what did the brain know at this instant"), and a bare date passed where an
+valid time (what was true on a date) and `known_as_of` for recorded time (what
+the brain knew at an instant), and a bare date passed where an
 instant is required is refused as `clock_mismatch` rather than read as
 midnight.
 
@@ -123,7 +123,7 @@ carry over, as the user's hand edits: [[ADR-009 Hand Edits Are the Unmanaged Wri
 
 `forget` is a recorded event that removes a fact from active memory and erases
 nothing. Purge removes content from the live stores and refuses its return,
-but "never promises physical erasure": history, source material and backups
+but does not promise "physical erasure": history, source material and backups
 may remain, and git history is explicitly outside purge's reach. The ledger
 stores claim text, so it is itself a purge target, swept field by field.
 
@@ -143,7 +143,7 @@ The weekly diff also shows the honest-disclosure rule in use: a subject with
 no earlier event has its `before` read from the page body as recorded at the
 window start, and when no body answers, `before` is null with
 `before_known: false`. An inferred end (the nightly contradiction check closed
-a relationship) renders as "ended by \<date\>", an upper bound, and an
+a relationship) renders as `end by <date>`, an upper bound, and an
 explicit end replaces it.
 
 ## Relation to this KB

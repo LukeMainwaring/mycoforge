@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -110,13 +110,13 @@ The host of [[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company 
 states the same constraint for loops outside engineering ([[Alex Lieberman]]'s
 feature 16, "make non-engineering workflows self-improving by learning from
 previous runs through external performance metrics and internal
-evaluations"): a loop is "a goal and bumpers around what they can do and a
+evaluations"): a loop is "a goal and bumpers around what they can do and [a]
 process that they can loop through over and over again until they achieve
 that goal," and its precondition is "some verifiable success metric that is
 objective rather than subjective… achieve an X percentage result on this
-test is a lot more definable than our interface needs to look good." The
-organizational skill, then, is inventing clear success metrics "for the
-broader array of knowledge work tasks that don't necessarily have that sort
+test is a lot more definable an outcome goal than is our interface needs to look
+good." The organizational skill, then, is inventing clear success metrics "for
+the broader array of knowledge work tasks that don't necessarily have that sort
 of success criteria built in natively." His example of the pattern applied to
 marketing (feature 19): rewrite and generate SEO/AEO content weekly, then
 measure whether any of it worked — "not just going to do the thing, but to
@@ -338,7 +338,7 @@ they have in common, and opens PRs into an inbox, each citing its evidence.
 
 The first two are skill edits, the third is harness configuration: the loop
 reaches the whole factory definition, not only skills. The reason to run it
-at all: agents "will always report back that something worked," so wasted
+at all: agents will "always report back that something worked," so wasted
 minutes of tokens go unseen without a score.
 
 **Scores over time.** Each scorer is plotted across runs, so a skill or

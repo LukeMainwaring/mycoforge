@@ -142,7 +142,9 @@ Pending sources, in recommended order with per-source watch-outs, live in
 ### Query
 
 Read `wiki/index.md` first to find relevant pages, drill into them, and answer **in
-conversation** with wikilink citations. File the answer back into the wiki as a
+conversation** with wikilink citations. Pages leave detail out, so when one doesn't
+settle the question, or an exact figure or quote matters, open the source it cites in
+`raw/` before saying the KB doesn't know. File the answer back into the wiki as a
 `syntheses/` page **only when the user asks** — good answers are worth keeping, but
 the user decides which ones. If you do file one, index it and log a `query |` entry.
 A "what did this KB say at time T" answer cites the commit it read and says
@@ -152,7 +154,9 @@ never reconstructed.
 
 ### Lint
 
-1. Run `python3 scripts/lint.py` and fix every hard issue it reports.
+1. Run `python3 scripts/lint.py` and fix every hard issue it reports. Run
+   `python3 scripts/check_quotes.py` (needs `pdftotext`) and correct any quote that
+   is not in a source its page cites, or drop the quote marks.
 2. Then do the judgment pass the script can't: contradictions between pages, claims
    a newer source supersedes, contestable inference in bare prose and claims whose
    conclusion is stronger than the evidence cited, missing cross-references,

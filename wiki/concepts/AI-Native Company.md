@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-23
-updated: 2026-11-17
+updated: 2026-12-30
 sources:
   - "[[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]]"
   - "[[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]]"
@@ -120,12 +120,13 @@ His caveat is that most of the examples come from software, because code "has
 tests, verifiability, done has a clear definition."
 
 Both sources reject the **productivity framing** (copilots making engineers 20%
-faster) as "a more powerful engine bolted onto the old way of working"
-([[Tom Blomfield]]). The claimed shift is *new capabilities*: one person building
-what previously took a team ([[Diana Hu]]). The podcast's version of the same
-cut: companies "glomming AI and agents onto old processes" versus those
-"redesigning from the ground up" — the term AI-native exists to separate the
-two ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]).
+faster) as "taking the old way of working and adding like a more powerful engine
+onto it" ([[Tom Blomfield]]). The claimed shift is *new capabilities*: one
+person building what previously took a team ([[Diana Hu]]). The podcast's
+version of the same cut: companies "glomming AI and agents onto old processes"
+versus those "redesigning from the ground up" — the term AI-native exists to
+separate the two
+([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]).
 
 > [!claim] AI should be the operating system a company runs on, not a tool it uses
 > confidence: medium · status: supported
@@ -143,13 +144,15 @@ two ([[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]
 > [!claim] Token usage, not headcount, becomes the binding constraint
 > confidence: medium · status: supported
 > evidence: "burn tokens, not headcount… companies get to demo day with about 5x
-> more revenue per employee than 18 months ago" — [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
+> more revenue per employee than they did 18 months ago" —
+> [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
 > Hu: "you should be willing to run an uncomfortably high API bill." Blomfield
 > concedes token-usage leaderboards are "gameable at the extreme, but
-> directionally correct." First non-YC operator figure: Spawn, ten people,
-> $3.1 million on tokens in a month, 30 times payroll; "most companies run big
-> human teams that use AI, and we run a small human team alongside a big team
-> of agents" — [[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]].
+> directionally I think is correct." First non-YC operator figure: Spawn, ten
+> people, $3.1 million on tokens in a month, 30 times payroll; "most companies
+> run big human teams that use AI, and we run a small human team alongside a big
+> team of agents" —
+> [[2026-10-28 How I Built the Most AI-Pilled Company in the World (Spawn)]].
 > Self-reported.
 
 The other side of the same coin, cost per successful task, is
@@ -165,7 +168,8 @@ two hiring profiles) now live in [[AI-Native Role Archetypes]].
 > confidence: medium · status: supported
 > evidence: "If your company is queryable, artifact-rich, and legible to an AI,
 > you should have almost no human middleware" — [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]];
-> "middle management is over" — [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
+> Blomfield says middle management is over —
+> [[2026-05-21 Y Combinator - How to Build a Self-Improving Company with AI]].
 > Partial first-party corroboration of the routing half:
 > "'Who made this change?' is no longer sufficient… You ask Claude that
 > question", plus keep-the-team-flat and managers-start-as-ICs —
@@ -186,9 +190,10 @@ AI-assisted commits up — "don't confuse throughput with success"
 
 > [!claim] Startups can go AI-native structurally faster than incumbents
 > confidence: medium · status: supported
-> evidence: incumbents "have to maintain a live product while unwinding years of
-> standard operating procedures"; startups "can design systems, workflows, and
-> culture around AI from the start" — [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
+> evidence: incumbents "have to maintain and grow a live product while unwinding
+> years of standard operating procedures"; startups can design "systems,
+> workflows, and culture around AI from the start" —
+> [[2026-04-24 Y Combinator - How To Build A Company With AI From The Ground Up]].
 > Escape hatch for incumbents: internal skunkworks (Mutiny cited).
 > Vendor-side corroboration of lean-by-design: "the lean 10-person unicorn has
 > gone from scrappy underdog story to deliberate plan of action"; early-stage

@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-09-02
-updated: 2026-12-10
+updated: 2026-12-30
 sources:
   - "[[2026-08-21 The AI-Native SDLC Playbook (Anthropic)]]"
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
@@ -152,7 +152,7 @@ the Claude Code and Claude app repos. Set beside the plays:
   changes, and human approval is kept for named risk classes
   ([[Tiered Autonomy]]). The source's reason: "If a person still has to
   approve every change, people are still the limit."
-- **Continuous evals in CI.** "Every incident becomes an eval" was done in
+- **Continuous evals in CI.** Turning every incident into an eval was done in
   bulk: 12 months of incidents, reverts and blocked canaries became the set
   the reviewer and the classifiers are tuned on ([[Verification Bottleneck]]).
 - **`CLAUDE.md`.** The team rewrote its coding standards "to be more clear

@@ -42,7 +42,8 @@ def _kb_identity() -> tuple[str, str, str]:
     version = cfg.get("template", {}).get("version", "0")
     instructions = (
         f"{brand} knowledge base — {description}. " if description else f"{brand} knowledge base. "
-    ) + "Read-only: start with get_index for the page catalog, search_kb for full-text hits, read_page for a page."
+    ) + "Read-only: start with get_index for the page catalog, search_kb for full-text hits, read_page for a page. " \
+        "When a page does not settle the question, read_page the markdown source it cites in raw/."
     return slug, version, instructions
 
 

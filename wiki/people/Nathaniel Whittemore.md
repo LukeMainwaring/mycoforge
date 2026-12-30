@@ -1,7 +1,7 @@
 ---
 type: person
 created: 2026-09-06
-updated: 2026-11-17
+updated: 2026-12-30
 sources:
   - "[[2026-09-06 The AI Daily Brief - How to Build an AI-Native Company Today]]"
   - "[[2026-10-31 The AI Daily Brief - How the Most AI Pilled Company in the World Works (clip - Spawn)]]"
@@ -32,9 +32,9 @@ are context for redesign, not templates for agents
 ([[Organizational Legibility]]); a mesh of sources of truth rather than one
 layer ([[Company Brain]]); cost per successful task needs a whole model
 architecture, not just a router ([[Token Efficiency]]); mid-process human
-intervention points are still unknown ([[Tiered Autonomy]]); and "everyone
-manages agents" is too broad while "everyone can build" is safe
-([[Everyone Ships]]). His own additions: a loop needs an objective success
+intervention points are still unknown ([[Tiered Autonomy]]); and the claim that
+everyone manages agents is too broad while the claim that everyone can build is
+safe ([[Everyone Ships]]). His own additions: a loop needs an objective success
 metric ([[Self-Improving AI Loop]]), "everyone is now in the eval business"
 ([[Verification Bottleneck]]), and the feature the list is missing, clear
 ownership, is "nothing short of a new management discipline"
@@ -59,5 +59,5 @@ In [[2026-11-17 The AI Daily Brief - 7 Things AI-Native Companies Do Differently
 wrong, a model he used to run himself as a team of OpenClaw agents under a
 chief-of-staff agent. His own work is now organized as repositories of shared
 context that agents get dropped into ([[Agent Fleets, Not Teammates]]). The
-episode sits alongside his Spawn takeaway to "give agents ongoing
+episode sits alongside his Spawn takeaway of "giving agents ongoing
 responsibility" and does not retract it.
