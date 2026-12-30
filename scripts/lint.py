@@ -294,7 +294,7 @@ def check_stale(root: Path, config: dict, issues: Issues) -> None:
         except ValueError:
             issues.error(rel(root, page), f"unparseable updated: date {updated!r}")
             continue
-        mtime = dt.date.fromtimestamp(page.stat().st_mtime)
+        mtime = dt.datetime.fromtimestamp(page.stat().st_mtime).astimezone().date()
         if (mtime - updated_date).days > days:
             issues.warn(rel(root, page),
                         f"stale: edited {mtime} but frontmatter says updated: {updated}")
