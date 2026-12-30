@@ -325,7 +325,7 @@ Removed the ten `staging/schema-review-*.md` files (three prompts, six reviews, 
 User-directed, accepted. Raw capture date is `retrieved:` only; narrows [[ADR-006 Two Clocks in Frontmatter]] point 2, which accepted `created:` as a stand-in. The user migrates four raw files and the Web Clipper template. [[index]] updated.
 
 ## [2026-10-25] schema | Capture date is never `created:` in raw
-AGENTS.md File naming: "older clipper files say `created:`" becomes "never `created:`". `scripts/lint.py` `check_raw_dates` warns on a raw `created:` (four warnings until the user migrates). `/transcript` refresh: caption track picked from metadata (fixes the always-`youtube-manual` label), one extraction, no-clobber, canonical source URL, `retrieved:`; ports LukeMainwaring/recruiting#148.
+AGENTS.md File naming: "older clipper files say `created:`" becomes "never `created:`". `scripts/lint.py` `check_raw_dates` warns on a raw `created:` (four warnings until the user migrates). `/transcript` refresh: caption track picked from metadata (fixes the always-`youtube-manual` label), one extraction, no-clobber, canonical source URL, `retrieved:`; ported from another repo.
 
 ## [2026-10-28] decision | ADR-016 Architecture Guide for Machinery and Content
 Proposed. Ports the code-repo `architecture-guide` skill as a wiki-flavored native skill: `architecture/` holds `The Machinery` and `The Knowledge Map` overviews plus cluster pages, `type: architecture` and `kind:` in frontmatter, `commit:`/`watches:` staleness, archify renders under `architecture/diagrams/`. Schema: workflow row, Architecture guide section, `architecture |` log prefix, `[features.architecture]`.
@@ -409,3 +409,13 @@ Light ingest, by the user's call: a 16-page vendor white paper with no authors, 
 
 ## [2026-12-29] schema | One /transcript skill, /snippet removed, /sync-upstream respects other syncs
 `/transcript` takes `--out-dir` (default `raw/podcasts/`) and its tests now sit beside it. Fixed: unpunctuated captions became a single paragraph, cue numbers leaked into the text, caption lines starting with "NOTE" were dropped, times without hours were not read, and `^` and `\` survived into filenames. `/snippet` is gone: a clip by time range covers most of its use, and nothing carves highlights or writes a cleaned transcript any more. Its glossary moved to `kb.toml` `[transcript.glossary]`, applied at ingest. `/sync-upstream` diffs against the pinned commit and skips skills holding a `.skill-sync` file; `/audit` names stale architecture pages even where the guide skill is absent. Mentions updated in The Machinery (`architecture/`); its rendered diagram still shows `/snippet` until the next render.
+
+<!-- sf:begin(architecture) -->
+## [2026-12-29] schema | Shared architecture guide and drawing rules
+`/architecture-guide` is replaced by the shared wiki version, and a new skill, `architecture-diagram`, holds the drawing rules (its predecessor `archify.md` is gone). Both arrive by another sync and hold a `.skill-sync` file; `/onboard` now deletes those files so `/sync-upstream` can update the skills in a KB that has no such sync. New rule in `AGENTS.md`: an architecture page is added only when the user asks. [[ADR-016 Architecture Guide for Machinery and Content]] amended. Wording only: names of other repos removed from that ADR and from the 2026-10-25 log entry on `created:`.
+<!-- sf:end(architecture) -->
+
+<!-- sf:begin(architecture) -->
+## [2026-12-29] architecture | The Machinery redrawn without /snippet
+[[The Machinery]]: diagram redrawn from scratch under the new drawing rules (revision e5a0d1c), with the log moved to a card. In the page, the Mermaid diagram gains the arrow from the wiki to Query, and the Topics section is dropped because there are no topic pages under it. The other four pages and their diagrams are stale against their sources and were not touched.
+<!-- sf:end(architecture) -->

@@ -215,13 +215,15 @@ Three knowledge-work skills that bracket the ingest pipeline:
 
 `/architecture-guide` (`.agents/skills/architecture-guide/`) keeps `architecture/`:
 two overviews, `The Machinery` (how this KB works, one focus per section) and
-`The Knowledge Map` (how the wiki's clusters relate, one topic page per
-cluster), each a wiki page with `type: architecture`, `kind: machinery |
+`The Knowledge Map` (how the wiki's clusters relate), plus any topic pages the
+overviews list. Add a page only when the user asks for it. Each is a wiki page with `type: architecture`, `kind: machinery |
 content`, a Mermaid diagram, and `commit:` plus `watches:` frontmatter that
 `check` diffs against `HEAD` to find stale pages. A topic may also have an
 archify rendering under `architecture/diagrams/<slug>/`, linked from the page
 and never embedded; the Mermaid diagram stays the statement of the topic's
-claims. Logs an `architecture |` entry. See
+claims. `architecture-diagram` (`.agents/skills/architecture-diagram/`) holds the
+drawing rules, for a reader who cloned this template and is new to LLM wikis.
+Logs an `architecture |` entry. See
 [[ADR-016 Architecture Guide for Machinery and Content]].
 <!-- sf:end(architecture) -->
 

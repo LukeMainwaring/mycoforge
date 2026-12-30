@@ -2,7 +2,7 @@
 type: decision
 status: accepted
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-12-29
 related:
   - "[[Three-Layer Architecture]]"
   - "[[Ingest Workflow]]"
@@ -22,8 +22,8 @@ why it is built that way, a short spoken explanation, and a footer naming the
 commit and source paths it was written from. A `check` run diffs each page's
 commit to `HEAD` over its paths and reports stale pages. Archify renders a
 topic as standalone HTML, committed beside the page with its spec; the
-Mermaid diagram stays the statement of the topic's claims. Upstart's ADR
-0004 fixed those committed-output rules.
+Mermaid diagram stays the statement of the topic's claims. A decision record
+in one of those repos fixed those committed-output rules.
 
 This KB has no diagram anywhere. A developer who clones it meets `AGENTS.md`
 and a wiki, and has to reconstruct the loop (sources in, pages compiled,
@@ -40,7 +40,7 @@ modules.
 ## Decision
 
 Port the skill as a native skill, `/architecture-guide`,
-forked from Upstart's copy. Sporeforge and Upstart keep the code-repo
+forked from a code repo's copy. The code repos keep the code-repo
 flavor; this KB owns the wiki flavor, and children receive it through
 `/sync-upstream`. The two flavors drift independently.
 
@@ -68,7 +68,7 @@ flavor; this KB owns the wiki flavor, and children receive it through
   topic's pieces, relationships and boundaries. A render is committed as
   spec plus HTML under `architecture/diagrams/<slug>/`, linked from the
   page, never embedded; no PNGs, no receipts. The layout rules that passed
-  Upstart's tallies port as written, with repo-specific phrasing removed.
+  that code repo's tallies port as written, with repo-specific phrasing removed.
   Evidence points at file paths of whatever kind, which
   [[ADR-013 Evidence Stays at File Level]] already requires.
 - **A cuttable feature.** `[features.architecture]` in
@@ -116,3 +116,12 @@ flavor; this KB owns the wiki flavor, and children receive it through
 ## Implemented
 
 2026-10-28, same PR, accepted by the user: the skill, the five pages, the two overview renders, and `[features.architecture]`. `verify_matrix.sh` caught three prune hazards on the way (the ADR citing the skill path, unmarked index and Home links, a render citing a cuttable skill as evidence), all fixed in-branch. Cluster renders follow one per PR.
+
+## Amended
+
+2026-12-29, on the user's request. These points replace the ones above:
+
+- **The skill is no longer this KB's own fork.** `/architecture-guide` is now a wiki flavor shared by several wikis, and a second skill, `architecture-diagram`, holds the drawing rules. Both arrive through a sync outside this repo, which leaves a `.skill-sync` file in each folder. A KB made from this template has no such sync: `/onboard` deletes those files, and `/sync-upstream` then updates both skills like any other.
+- **One overview per kind is the default.** A topic page, or a focus promoted to its own page, is written only when the user asks for it. The three cluster pages stay.
+- **The layout rules ported here are retired.** They were pixel sizes and character budgets for an older archify, which now sizes and routes by itself. The new rules say what to draw and how to judge it.
+- **Regions no longer have to match the focuses.** A drawn boundary appears only where the page claims one.

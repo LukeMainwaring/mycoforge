@@ -188,6 +188,8 @@ with `mcp/` kept,
 
 - Confirm with the user, then remove the machinery: `rm -rf .template/` and this
   skill's directory (`.agents/skills/onboard/`).
+- Delete every `.agents/skills/*/.skill-sync` file. They belong to a sync that
+  serves the template, and `/sync-upstream` skips any skill that has one.
 - Offer a fresh start: commit the onboarding as one commit, or re-init history
   (`rm -rf .git && git init`) for a clean slate.
 

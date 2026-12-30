@@ -68,7 +68,8 @@ someone hard-coded instance data where it doesn't belong.
 
 - Never overwrite instance data: `kb.toml` values, wiki content, `raw/` —
   untouchable.
-- Never edit a skill folder that holds a `.skill-sync` file.
+- Never edit a skill folder that holds a `.skill-sync` file, and never copy that
+  file from upstream.
 - Never re-add features this instance pruned at onboarding.
 - If upstream and instance code genuinely diverged, prefer upstream and move the
   instance-specific part into `kb.toml` — that's the split reasserting itself.

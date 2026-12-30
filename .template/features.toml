@@ -54,10 +54,11 @@ paths = [
 ]
 
 [features.architecture]
-description = "The architecture guide: /architecture-guide keeps architecture/ (The Machinery, The Knowledge Map, cluster pages) as diagrammed wiki pages with commit-pinned staleness, plus optional archify renderings under architecture/diagrams/."
+description = "The architecture guide: /architecture-guide keeps architecture/ (The Machinery, The Knowledge Map, cluster pages) as diagrammed wiki pages with commit-pinned staleness, plus optional archify renderings under architecture/diagrams/, drawn by the architecture-diagram skill."
 requires = []
 paths = [
   ".agents/skills/architecture-guide",
+  ".agents/skills/architecture-diagram",
   "architecture",
 ]
 
