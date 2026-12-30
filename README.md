@@ -73,7 +73,7 @@ knowledge base feeds them over MCP and outlives them.
 | **Keep it honest** | `scripts/lint.py`, `/audit` (one health report, never edits), claim callouts with a status, ADRs in `decisions/` |
 | **Explain it** | `/architecture-guide` keeps diagrams of the machinery and of the content current |
 | **Feed** other repos | Read-only MCP server: `search_kb`, `read_page`, `get_index` |
-| **Maintain** the tooling | `/onboard`, `/sync-upstream` (template updates), `/sync-skills` (vendored skills) |
+| **Maintain** the tooling | `/onboard`, `/sync-upstream` (template updates) |
 
 Plus a few utility skills: `/grill-me`, `/handoff`, `/teach`, `/pr`. Skills live
 in `.agents/skills/`; the tooling is Python stdlib; every per-instance setting
@@ -181,8 +181,8 @@ Everything runs through the schema's workflows, in plain language:
   `staging/ingest.md`.
 - **Ask questions.** Answers cite wiki pages; say so if one is worth filing.
 - Say **"lint"** now and then, or run `python3 scripts/lint.py` yourself.
-- Type **`/audit`** for one report across lint, vendored-skill drift, stale
-  diagrams and the scout ledger. It reports and never fixes.
+- Type **`/audit`** for one report across lint, stale diagrams and
+  the scout ledger. It reports and never fixes.
 - Type **`/scout`** to look for fresh sources on the topics in `kb.toml`.
 - Say **"we decided…"** to record an ADR in `decisions/`.
 

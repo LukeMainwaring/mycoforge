@@ -42,10 +42,6 @@ def test_lint_part_passes_lint_output_through(tmp_path):
     assert "ERROR" in out and "1 error(s)" in out
 
 
-def test_vendored_check_comes_from_the_target_root(tmp_path):
-    assert audit.vendored_part(tmp_path) == "vendored skills: no scripts/check-vendored-skills.sh in this KB"
-
-
 def test_a_crashing_part_is_reported_not_fatal(capsys):
     assert audit.emit("boom", lambda: 1 / 0) is False
     assert "boom: check crashed: ZeroDivisionError" in capsys.readouterr().out

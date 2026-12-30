@@ -6,7 +6,6 @@ counts come from here and the agent only summarizes them. Pure stdlib.
 
 Parts, each printed as soon as it finishes:
   * lint — ``scripts/lint.py`` output, as printed
-  * vendored skills — the KB's ``scripts/check-vendored-skills.sh`` output, as printed
   * architecture — pages under ``architecture/`` whose ``watches:`` changed since  # sf:keep-if(architecture)
     their ``commit:``, rendered diagrams stale since their ``candidate.json``  # sf:keep-if(architecture)
     revision, uncommitted changes under watched paths, and files added under an  # sf:keep-if(architecture)
@@ -56,14 +55,6 @@ def git(root: Path, *args: str) -> list[str] | None:
 
 def lint_part(root: Path) -> tuple[int, str]:
     return run_cmd(root, sys.executable, str(SCRIPTS / "lint.py"), "--root", str(root))
-
-
-def vendored_part(root: Path) -> str:
-    check = root / "scripts" / "check-vendored-skills.sh"
-    if not check.exists():
-        return "vendored skills: no scripts/check-vendored-skills.sh in this KB"
-    code, out = run_cmd(root, "bash", str(check))
-    return out if code == 0 else f"{out}\nvendored check failed (exit {code})"
 
 
 # sf:begin(architecture)
@@ -223,10 +214,10 @@ def main() -> int:
         return 0 if emit("scout", lambda: scout_part(root)) else 1  # sf:keep-if(insight)
 
     code, lint_out = lint_part(root)
-    print(lint_out + "\n", flush=True)
-    ok = emit("vendored skills", lambda: vendored_part(root))
+    print(lint_out, flush=True)
+    ok = True
     print(flush=True)  # sf:keep-if(architecture)
-    ok = emit("architecture", lambda: architecture_part(root)) and ok  # sf:keep-if(architecture)
+    ok = emit("architecture", lambda: architecture_part(root))  # sf:keep-if(architecture)
     return 1 if code or not ok else 0
 
 

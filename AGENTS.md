@@ -108,7 +108,6 @@ never superseded by you: set `status: contested`, cite both, and ask.
 | "we decided…", "new ADR", a schema implication worth deciding | **Decision** |
 | "update the roadmap", a new software spec | **Product ops** | <!-- sf:keep-if(product) -->
 | a question belonging to a child KB | **Routing** | <!-- sf:keep-if(orchestrator) -->
-| `/sync-skills` | **Sync skills** — port upstream changes to the vendored Pocock skills |
 | `/audit [quick]` | **Audit** — one health report across the KB's checks; reports only |
 | `/architecture-guide [check \| full \| render <topic>]` | **Architecture guide** — diagrams of the machinery and of the content, kept current | <!-- sf:keep-if(architecture) -->
 
@@ -333,9 +332,9 @@ This repo is a MycoForge-template instance. The template machinery lives in
 - If you add content that belongs to a single feature, mark it and update
   `.template/features.toml`.
 - After touching any feature seam, re-run `bash .template/verify_matrix.sh`.
-- Skills copied from mattpocock/skills are listed in `.agents/skills/VENDORED.md`
-  with the pinned upstream commit; `/sync-skills` owns them, `/sync-upstream` owns
-  everything else vendored from the template.
+- Skills copied from mattpocock/skills are listed in `.agents/skills/VENDORED.md`,
+  and no skill here updates them; `/sync-upstream` owns everything else vendored
+  from the template.
 - All per-instance data (lint terms, link allowlists, glossaries, children) lives
   in `kb.toml`, **never hard-coded in Python** — that's what keeps the vendored
   code byte-identical across instances and lets `/sync-upstream` port template
