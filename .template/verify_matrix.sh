@@ -111,7 +111,7 @@ run_case() {
     (cd "$tmp" && uv export --script mcp/server.py --no-hashes --quiet > "$tmp.mcp-reqs.txt")
     with_mcp=(--with-requirements "$tmp.mcp-reqs.txt")
   fi
-  if ! (cd "$tmp" && uvx --with pytest ${with_mcp[@]+"${with_mcp[@]}"} pytest -q scripts .template >/dev/null); then
+  if ! (cd "$tmp" && uvx --with pytest ${with_mcp[@]+"${with_mcp[@]}"} pytest -q scripts .agents/skills .template >/dev/null); then
     echo "  ❌ ${name}: pytest FAILED"; case_fail=1
   fi
 

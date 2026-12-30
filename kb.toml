@@ -30,10 +30,11 @@ claim_statuses = ["supported", "contested", "superseded", "speculative"]
 stale_after_days = 0
 
 # sf:begin(media-capture)
-[snippet]
-# ASR-correction glossary applied by /snippet when carving transcript clips:
+[transcript.glossary]
+# Corrections to apply when ingesting or quoting a transcript:
 # "what the transcriber heard" = "what was actually said".
-glossary = { "carpathy" = "Karpathy", "my co forge" = "MycoForge" }
+carpathy = "Karpathy"
+"my co forge" = "MycoForge"
 # sf:end(media-capture)
 
 # sf:begin(insight)

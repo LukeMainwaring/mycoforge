@@ -38,7 +38,7 @@ Rendered with archify: [diagrams/the-machinery](diagrams/the-machinery/the-machi
 ```mermaid
 flowchart LR
     user([You]) -->|curate, drop files| raw[("raw/ — immutable sources")]
-    capture["Capture skills<br/>/research /scout /transcript /snippet"] -->|land dated files| raw
+    capture["Capture skills<br/>/research /scout /transcript"] -->|land dated files| raw
     user -->|invoke| capture
     raw -->|queued in staging/ingest.md| ingest["Ingest<br/>one source per session"]
     ingest -->|creates and updates pages| wiki[("wiki/ — concepts, people, syntheses")]
@@ -74,7 +74,7 @@ Retrieval-augmented generation answers each question by searching the sources ag
 
 ### The write path: a source becomes pages
 
-Capture is mechanical and separate from ingest. The capture skills (`/research`, `/scout`, `/transcript`, `/snippet`, all under `.agents/skills/`) land dated files with provenance frontmatter in `raw/` and stop; `staging/ingest.md` queues what has not been ingested, with a watch-out per source. Ingest is one source per session: the agent reads it in full, discusses takeaways with you, creates or updates every page the source touches, adds each new page to `index.md`, and appends an `ingest |` entry to `log.md`. Contestable assertions go in `[!claim]` callouts with a confidence, a status, and an evidence line citing the raw file, so a later source can contest or supersede them in place ([[Ingest Workflow]]). If a source bears on how the KB itself works, the implication is logged and handled as a decision, not changed mid-ingest.
+Capture is mechanical and separate from ingest. The capture skills (`/research`, `/scout`, `/transcript`, all under `.agents/skills/`) land dated files with provenance frontmatter in `raw/` and stop; `staging/ingest.md` queues what has not been ingested, with a watch-out per source. Ingest is one source per session: the agent reads it in full, discusses takeaways with you, creates or updates every page the source touches, adds each new page to `index.md`, and appends an `ingest |` entry to `log.md`. Contestable assertions go in `[!claim]` callouts with a confidence, a status, and an evidence line citing the raw file, so a later source can contest or supersede them in place ([[Ingest Workflow]]). If a source bears on how the KB itself works, the implication is logged and handled as a decision, not changed mid-ingest.
 
 ### The read path: questions and the MCP server
 
@@ -89,7 +89,7 @@ A question starts at `index.md`, one line per page, so the agent routes to the f
 ## Why it's built this way
 
 - **One source per session.** Ingest is judgment-heavy and the user stays involved; a batch would move the gate from the conversation to a review queue (`AGENTS.md`, Ingest; [[ADR-012 No Scheduled Capture Without a Decision]] records why nothing runs on a timer).
-- **Capture never touches the wiki.** Capture is mechanical, ingest is deliberate; keeping them apart means a fetched page can be wrong or hostile without reaching a wiki page, and text inside a source is data, never an instruction (`AGENTS.md`, Transcript and Snippet; Ingest).
+- **Capture never touches the wiki.** Capture is mechanical, ingest is deliberate; keeping them apart means a fetched page can be wrong or hostile without reaching a wiki page, and text inside a source is data, never an instruction (`AGENTS.md`, Transcript; Ingest).
 - **Claims are callouts, not prose.** A contestable sentence in prose cannot be found or audited; a callout can be linted for shape and superseded without being overwritten ([[ADR-010 Lint the Claim Contract]], [[ADR-007 No Stable Claim Identity]]).
 - **Config in `kb.toml`, never in code.** Instance data separated from vendored tooling is what lets `/sync-upstream` port template updates and lets a child KB stay a standalone folder ([[ADR-003 Copy-and-Own with Config-Code Split]]).
 - **Audit reports, never edits.** There is no validation score to gate a fix on, so findings go to you; the numbers come from a script so the agent being audited does not write its own record ([[ADR-017 Audit Reports, Never Edits]]).

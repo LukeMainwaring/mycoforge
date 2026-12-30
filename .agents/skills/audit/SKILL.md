@@ -59,7 +59,7 @@ The moves, one per part that found something:
 
 - lint errors or warnings: run Lint.
 - a part that failed, crashed, or printed `incomplete`: name it and its error; the user decides whether to rerun.
-- stale architecture pages or new entries: run `/architecture-guide`; a stale diagram alone: `/architecture-guide render <topic>`. <!-- sf:keep-if(architecture) -->
+- stale architecture pages or new entries: if this KB has the `architecture-guide` skill, run `/architecture-guide`, or `/architecture-guide render <topic>` for a stale diagram alone; if not, name the stale pages. <!-- sf:keep-if(architecture) -->
 - new scout candidates: list each as a clickable link; the user marks rows `approved` or `rejected` in `staging/scout.md`, and the next `/scout` captures approved rows. Name each unreachable entry. <!-- sf:keep-if(insight) -->
 - `approved` rows awaiting capture: run `/scout`. <!-- sf:keep-if(insight) -->
 

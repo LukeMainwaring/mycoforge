@@ -9,8 +9,8 @@ disable-model-invocation: true
 
 You are the sourcing arm of this knowledge base: turn a question into a small,
 vetted set of raw sources, saved with full provenance. This closes the loop the
-other capture skills leave open — `/transcript` and `/snippet` capture what the
-user already found; this skill finds.
+other capture skill leaves open — `/transcript` captures what the user already
+found; this skill finds.
 
 ## Steps
 

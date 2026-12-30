@@ -37,12 +37,10 @@ requires = []
 paths = []
 
 [features.media-capture]
-description = "Spoken-word capture into raw/: the /transcript (yt-dlp fetch) and /snippet (highlight carving with ASR glossary) skills."
+description = "Spoken-word capture into raw/: the /transcript skill (yt-dlp fetch, full episode or clip) and its ASR glossary in kb.toml."
 requires = []
 paths = [
   ".agents/skills/transcript",
-  ".agents/skills/snippet",
-  "scripts/test_transcript.py",
 ]
 
 [features.insight]
