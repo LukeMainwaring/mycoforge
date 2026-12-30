@@ -414,3 +414,8 @@ Light ingest, by the user's call: a 16-page vendor white paper with no authors, 
 ## [2026-12-29] schema | Shared architecture guide and drawing rules
 `/architecture-guide` is replaced by the shared wiki version, and a new skill, `architecture-diagram`, holds the drawing rules (its predecessor `archify.md` is gone). Both arrive by another sync and hold a `.skill-sync` file; `/onboard` now deletes those files so `/sync-upstream` can update the skills in a KB that has no such sync. New rule in `AGENTS.md`: an architecture page is added only when the user asks. [[ADR-016 Architecture Guide for Machinery and Content]] amended. Wording only: names of other repos removed from that ADR and from the 2026-10-25 log entry on `created:`.
 <!-- sf:end(architecture) -->
+
+<!-- sf:begin(architecture) -->
+## [2026-12-29] architecture | The Machinery redrawn without /snippet
+[[The Machinery]]: diagram redrawn from scratch under the new drawing rules (revision e5a0d1c), with the log moved to a card. In the page, the Mermaid diagram gains the arrow from the wiki to Query, and the Topics section is dropped because there are no topic pages under it. The other four pages and their diagrams are stale against their sources and were not touched.
+<!-- sf:end(architecture) -->

@@ -3,7 +3,7 @@ type: architecture
 kind: machinery
 created: 2026-10-28
 updated: 2026-12-29
-commit: 0ed9182
+commit: e5a0d1c
 watches:
   - scripts/lint.py
   - scripts/audit.py
@@ -46,7 +46,8 @@ flowchart LR
     ingest -->|appends| log["log.md"]
     user -->|asks| query["Query"]
     index -->|routes| query
-    query -->|reads pages, answers with citations| user
+    wiki -->|read by| query
+    query -->|answers with citations| user
     wiki -->|read-only| mcp["MCP server<br/>search_kb · read_page · get_index"]
     mcp -->|serves| software["Product repos"]
     lint["Lint<br/>scripts/lint.py + judgment pass"] -->|fixes pages, claim statuses| wiki
@@ -57,10 +58,6 @@ flowchart LR
     decision -->|changes the rules| schema["AGENTS.md + kb.toml"]
     schema -.->|disciplines| ingest
 ```
-
-## Topics
-
-The machinery is small enough for one page, so its parts are focuses below rather than topic pages. A focus becomes its own page when it outgrows a screen or needs its own diagram.
 
 ## How it works
 
